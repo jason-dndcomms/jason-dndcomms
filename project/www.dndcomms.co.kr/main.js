@@ -17,14 +17,6 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   io.observe(el);
 });
 
-// 포트폴리오 필터
-document.getElementById('filters').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.work').forEach(w =>
-    w.classList.toggle('hide', b.dataset.f !== 'all' && w.dataset.c !== b.dataset.f));
-});
-
 // 문의 폼 (데모)
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
