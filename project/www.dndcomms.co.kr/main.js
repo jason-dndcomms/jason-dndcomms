@@ -24,8 +24,9 @@ document.getElementById('form').addEventListener('submit', async e => {
   btn.disabled = true; ok.hidden = false; ok.textContent = '전송 중입니다...';
   try {
     const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
-    if (!r.ok) throw 0;
-    ok.textContent = '문의가 접수되었습니다. 빠르게 연락드리겠습니다.'; f.reset();
+    const d = await r.json();
+    ok.textContent = d.message;
+    if (d.ok) f.reset();
   } catch (_) {
     ok.textContent = '전송에 실패했습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.';
   }
