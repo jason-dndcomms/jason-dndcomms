@@ -17,11 +17,19 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   io.observe(el);
 });
 
-// 문의 폼 (데모)
-document.getElementById('form').addEventListener('submit', e => {
+// 문의 폼 → 이메일 전송
+document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
-  document.getElementById('ok').hidden = false;
-  e.target.reset();
+  const f = e.target, ok = document.getElementById('ok'), btn = f.querySelector('button');
+  btn.disabled = true; ok.hidden = false; ok.textContent = '전송 중입니다...';
+  try {
+    const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+    if (!r.ok) throw 0;
+    ok.textContent = '문의가 접수되었습니다. 빠르게 연락드리겠습니다.'; f.reset();
+  } catch (_) {
+    ok.textContent = '전송에 실패했습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.';
+  }
+  btn.disabled = false;
 });
 
 // 히어로 네트워크 파티클
