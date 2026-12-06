@@ -25,7 +25,7 @@ cat > "$CONF" <<CONFEOF
         AllowOverride None
         Require all granted
     </Directory>
-    <DirectoryMatch "/\.git">
+    <DirectoryMatch "^$WEB_ROOT/(\.git|deploy)(/|\$)">
         Require all denied
     </DirectoryMatch>
     ErrorLog  /var/log/httpd/dndcomms_error.log
