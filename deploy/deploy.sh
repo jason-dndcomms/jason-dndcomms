@@ -11,6 +11,7 @@ fix_perms() {
   if id apache >/dev/null 2>&1; then chown -R apache:apache "$WEB_ROOT"; fi
   find "$WEB_ROOT" -path "$WEB_ROOT/.git" -prune -o -type d -exec chmod 755 {} +
   find "$WEB_ROOT" -path "$WEB_ROOT/.git" -prune -o -type f -exec chmod 644 {} +
+  chmod 755 "$WEB_ROOT"/deploy/*.sh
   if command -v getenforce >/dev/null && [ "$(getenforce)" != "Disabled" ]; then
     chcon -R -t httpd_sys_content_t "$WEB_ROOT" || true
     setsebool -P httpd_can_sendmail 1 || true
@@ -19,6 +20,8 @@ fix_perms() {
 
 [ -d "$WEB_ROOT/.git" ] || { echo "저장소가 없습니다. 먼저 git clone 으로 $WEB_ROOT 에 받으세요." >&2; exit 1; }
 git config --global --add safe.directory "$WEB_ROOT" 2>/dev/null || true
+# 권한(chmod) 변경은 수정으로 보지 않음
+git -C "$WEB_ROOT" config core.fileMode false
 if [ -n "$(git -C "$WEB_ROOT" status --porcelain --untracked-files=no)" ]; then
   echo "중단: 서버에서 직접 수정된 파일이 있습니다. 확인 후 정리하세요(git -C $WEB_ROOT status)." >&2; exit 1
 fi
