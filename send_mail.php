@@ -28,10 +28,11 @@ function smtp_read($fp): array {
     }
     return [(int)substr($all, 0, 3), trim($all)];
 }
-function smtp_cmd($fp, string $cmd, array $okCodes): string {
+function smtp_cmd($fp, string $cmd, array $okCodes, ?string $label = null): string {
     fwrite($fp, $cmd . "\r\n");
     [$code, $resp] = smtp_read($fp);
-    if (!in_array($code, $okCodes, true)) throw new RuntimeException("SMTP '" . strtok($cmd, ' ') . "' 실패: $resp");
+    // 로그에는 명령 이름만 남긴다 (인증 단계의 계정/비밀번호가 base64 로 노출되지 않게 label 사용)
+    if (!in_array($code, $okCodes, true)) throw new RuntimeException("SMTP '" . ($label ?? strtok($cmd, ' ')) . "' 실패: $resp");
     return $resp;
 }
 
@@ -54,8 +55,8 @@ function smtp_send(array $c, string $to, string $replyTo, string $subject, strin
         }
         if (!empty($c['user'])) {
             smtp_cmd($fp, 'AUTH LOGIN', [334]);
-            smtp_cmd($fp, base64_encode($c['user']), [334]);
-            smtp_cmd($fp, base64_encode($c['pass']), [235]);
+            smtp_cmd($fp, base64_encode($c['user']), [334], 'AUTH 계정');
+            smtp_cmd($fp, base64_encode($c['pass']), [235], 'AUTH 비밀번호(SMTP 키)');
         }
         smtp_cmd($fp, 'MAIL FROM:<' . $c['from'] . '>', [250]);
         smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]);
