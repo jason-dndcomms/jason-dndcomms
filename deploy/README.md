@@ -11,3 +11,14 @@
 - `.git` 과 `deploy/` 는 `.htaccess` 와 가상호스트 설정으로 외부 접근을 막습니다.
 - 서버에서 파일을 직접 고치면 `git pull` 이 막히니, 수정은 저장소에서 하세요.
 - 저장소가 비공개라면 읽기 전용 deploy key 또는 토큰이 필요합니다.
+
+## 문의 메일 (SMTP)
+서버에 메일 서버가 없어서 `send_mail.php` 는 SMTP 계정으로 직접 발송합니다. 비밀번호는 저장소 밖에 둡니다.
+
+```bash
+sudo cp /project/www.dndcomms.co.kr/deploy/mail_config.example.php /project/dndcomms-mail.php
+sudo nano /project/dndcomms-mail.php        # host / user / pass 등 입력
+sudo chown root:apache /project/dndcomms-mail.php && sudo chmod 640 /project/dndcomms-mail.php
+```
+
+오류 원인은 `sudo tail /var/log/httpd/error_log` 의 `[send_mail]` 줄에서 확인합니다.
