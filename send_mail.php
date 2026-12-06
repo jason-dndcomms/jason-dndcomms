@@ -1,11 +1,11 @@
 <?php
 // 문의 폼 → 이메일 발송 (SMTP 직접 연결, 외부 라이브러리 불필요)
-// SMTP 접속 정보는 저장소 밖 설정 파일에 둔다: /project/dndcomms-mail.php (mail_config.example.php 참고)
+// SMTP 접속 정보는 저장소 밖 설정 파일에 둔다: /etc/dndcomms/mail.php (mail_config.example.php 참고)
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 mb_internal_encoding('UTF-8');
 
-const CONFIG_PATH = '/project/dndcomms-mail.php';
+const CONFIG_PATH = '/etc/dndcomms/mail.php';
 
 function out(bool $ok, string $msg, int $code = 200): void {
     http_response_code($code);

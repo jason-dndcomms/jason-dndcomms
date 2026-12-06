@@ -1,7 +1,9 @@
 <?php
-// 이 파일을 서버의 /project/dndcomms-mail.php 로 복사해 값을 채우세요. (저장소/웹 루트 밖, 비밀번호 포함)
-//   sudo cp deploy/mail_config.example.php /project/dndcomms-mail.php
-//   sudo chown root:apache /project/dndcomms-mail.php && sudo chmod 640 /project/dndcomms-mail.php
+// 이 파일을 서버의 /etc/dndcomms/mail.php 로 복사해 값을 채우세요. (저장소/웹 루트 밖, 비밀번호 포함)
+//   sudo mkdir -p /etc/dndcomms && sudo chmod 750 /etc/dndcomms
+//   sudo cp deploy/mail_config.example.php /etc/dndcomms/mail.php
+//   sudo chown root:nobody /etc/dndcomms /etc/dndcomms/mail.php   (nobody = 이 사이트 PHP-FPM 실행 계정)
+//   sudo chmod 640 /etc/dndcomms/mail.php
 return [
     'host'   => 'smtp.example.com',        // 메일 서비스의 SMTP 서버 주소
     'port'   => 465,                       // 465(ssl) 또는 587(tls)
