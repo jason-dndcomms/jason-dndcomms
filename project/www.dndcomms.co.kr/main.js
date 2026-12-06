@@ -30,7 +30,7 @@ if (hero) {
   auto();
 }
 
-// 문의 폼 → 이메일 전송 (contact.php)
+// 문의 폼 → 이메일 전송 (send_mail.php)
 const form = document.getElementById('form');
 if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
