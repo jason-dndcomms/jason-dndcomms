@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고객지원 | 디앤디컴즈</title>
+<meta name="description" content="공지사항, 견적 및 상담요청">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="index.html" class="logo"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#19d3c5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 11h6a9 9 0 0 1 0 18H9z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M31 11h-6a9 9 0 0 0 0 18h6z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.2" stroke-linejoin="round"/></svg><b>D&amp;D<span>COMMS</span></b><small>디앤디컴즈</small></a>
+    <nav id="menu">
+      <div class="dd"><a href="products.html" class="top">제품소개</a><div class="sub"><a href="products.html#franhub">프랜허브 FranHub</a><a href="products.html#esim">이심월드 eSIM</a><a href="products.html#custom">SaaS·PaaS 구축</a></div></div>
+      <div class="dd"><a href="support.html" class="top">고객지원</a><div class="sub"><a href="support.html#notice">공지사항</a><a href="support.html#inquiry">견적 및 상담요청</a></div></div>
+      <div class="dd"><a href="about.html" class="top">회사소개</a><div class="sub"><a href="about.html#intro">회사소개</a><a href="about.html#history">회사연혁</a><a href="about.html#clients">고객사</a><a href="about.html#careers">인재채용</a><a href="about.html#location">찾아오시는 길</a></div></div>
+      <a href="support.html#inquiry" class="btn-sm">견적·상담 요청</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section class="subhero"><div class="container"><p class="eyebrow">SUPPORT</p><h1>고객지원</h1><p class="crumb">HOME &gt; 고객지원</p></div></section>
+<section class="section" id="notice">
+  <div class="container">
+    <div class="head reveal"><p class="eyebrow">NOTICE</p><h2>공지사항</h2></div>
+    <ul class="board big reveal">
+      <li><span class="bt">공지</span><details><summary>디앤디컴즈 홈페이지가 새롭게 오픈했습니다.</summary><p>안녕하세요, 디앤디컴즈입니다.<br>프랜허브, 이심월드를 비롯한 서비스를 한눈에 확인하실 수 있도록 홈페이지를 새롭게 열었습니다. 앞으로 서비스 소식과 안내를 이곳에서 전해 드리겠습니다.</p></details><time>2026-12</time></li>
+      <li><span class="bt">공지</span><details><summary>[프랜허브] 도입 문의 및 체험 환경 안내</summary><p>프랜허브는 도입 상담 후 브랜드 이름으로 체험 환경을 열어 직접 사용해 보실 수 있습니다. (체험 기간 14일) 아래 견적 및 상담요청으로 문의해 주세요.</p></details><time>2026-12</time></li>
+      <li><span class="bt">공지</span><details><summary>[이심월드] 서비스 이용 안내</summary><p>이심월드 eSIM 상품 구매와 이용 방법은 esimworld.kr에서 확인하실 수 있습니다. (내용은 실제 안내에 맞게 수정해 주세요.)</p></details><time>2026-12</time></li>
+    </ul>
+    <p class="note">※ 공지 내용은 예시 문구입니다. 실제 공지로 교체해 주세요.</p>
+  </div>
+</section>
+
+<section class="section tint" id="inquiry">
+  <div class="container two">
+    <div class="reveal"><p class="eyebrow">INQUIRY</p><h2>견적 및 상담요청</h2><p class="lead2">도입 상담, 견적, 제휴 등 무엇이든 남겨 주세요. 담당자가 확인 후 영업일 기준 1~2일 내에 연락드립니다.</p>
+      <ul class="cinfo"><li><b>TEL</b>070-8279-4231</li><li><b>MAIL</b>jason@dndcomms.co.kr</li><li><b>TIME</b>평일 09:00 – 18:00 (주말·공휴일 휴무)</li><li><b>ADDR</b>서울시 중랑구 동일로157길 19, 기영빌딩 3층 310호 (묵동)</li></ul></div>
+    <div class="reveal"><form class="form" id="form" action="contact.php" method="POST">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <div class="row2"><label>회사/성함 <em>*</em><input name="name" required></label><label>연락처<input name="tel" placeholder="010-0000-0000"></label></div>
+  <label>이메일 <em>*</em><input type="email" name="email" required></label>
+  <label>문의 유형<select name="type"><option>프랜허브 도입 문의</option><option>이심월드 문의</option><option>SaaS·PaaS 구축 문의</option><option>개발 의뢰 · 견적</option><option>제휴 · 기타</option></select></label>
+  <label>문의 내용 <em>*</em><textarea name="msg" rows="6" required placeholder="필요한 기능, 일정, 규모 등을 자유롭게 적어 주세요."></textarea></label>
+  <label class="chk"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다. (문의 응대 목적, 처리 후 파기)</label>
+  <button class="btn primary" type="submit">문의 보내기</button>
+  <p class="ok" id="ok" hidden></p>
+</form></div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="fl">
+      <a href="index.html" class="logo"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#19d3c5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M9 11h6a9 9 0 0 1 0 18H9z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M31 11h-6a9 9 0 0 0 0 18h6z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.2" stroke-linejoin="round"/></svg><b>D&amp;D<span>COMMS</span></b></a>
+      <p>디앤디컴즈 주식회사 · 대표자 구자현 · 사업자등록번호 572-86-00829 · 통신판매업 신고번호 2025-서울중랑-0379<br>서울시 중랑구 동일로157길 19, 기영빌딩 3층 310호 (묵동)<br>전화 070-8279-4231 · 이메일 jason@dndcomms.co.kr</p>
+      <small>© 2026 D&amp;D COMMS Co., Ltd. All rights reserved.</small>
+    </div>
+    <div class="fr"><a href="https://franhub.kr" target="_blank" rel="noopener">FRANHUB</a><a href="https://esimworld.kr" target="_blank" rel="noopener">ESIM WORLD</a></div>
+  </div>
+</footer>
+<a href="#header" class="totop" aria-label="맨 위로">▲</a>
+<script src="main.js"></script>
+</body>
+</html>
