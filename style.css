@@ -18,7 +18,7 @@ h2 small{font-family:'Space Grotesk';font-size:.5em;color:var(--mut);font-weight
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;color:var(--navy)}
 .logo .mark{width:34px;height:34px}.logo span{color:var(--pri);margin-left:2px}
-.logo small{font-family:'Noto Sans KR';font-size:.7rem;font-weight:400;color:var(--mut);margin-left:4px}
+.logo img{height:54px;width:auto;display:block}
 nav{display:flex;align-items:center;gap:6px}
 .dd{position:relative}
 .dd .top{display:block;padding:25px 20px;font-weight:500;font-size:.98rem;color:var(--ink);transition:.2s}
@@ -164,7 +164,7 @@ main{padding-top:74px}
   .vis{display:none}.arr{display:none}.sl{align-content:center}
   .section{padding:70px 0}.tl{margin-left:56px}
 }
-@media(max-width:560px){.fgrid,.row2{grid-template-columns:1fr}.logo small{display:none}}
+@media(max-width:560px){.fgrid,.row2{grid-template-columns:1fr}.logo img{height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* v3: 연혁 · 고객사 · 공지 */
