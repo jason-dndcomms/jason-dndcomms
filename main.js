@@ -46,3 +46,20 @@ if (form) form.addEventListener('submit', async e => {
   }
   btn.disabled = false;
 });
+
+// 공지사항: 분류 필터 · 전체 펼치기
+const nf = document.getElementById('nfilters');
+if (nf) {
+  const items = [...document.querySelectorAll('#notices > li')];
+  nf.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.id === 'expand') return;
+    nf.querySelectorAll('button[data-f]').forEach(x => x.classList.toggle('on', x === b));
+    items.forEach(li => li.classList.toggle('hide', b.dataset.f !== 'all' && li.dataset.c !== b.dataset.f));
+  });
+  const ex = document.getElementById('expand');
+  ex.addEventListener('click', () => {
+    const open = ex.dataset.open !== '1';
+    items.forEach(li => { const d = li.querySelector('details'); if (d) d.open = open; });
+    ex.dataset.open = open ? '1' : '0'; ex.textContent = open ? '전체 접기' : '전체 펼치기';
+  });
+}

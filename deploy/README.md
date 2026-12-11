@@ -24,3 +24,10 @@ sudo chmod 640 /etc/dndcomms/mail.php
 ```
 
 오류 원인은 `sudo tail /var/log/httpd/error_log` 의 `[send_mail]` 줄에서 확인합니다.
+
+## 페이지 수정 방법
+`index.html`, `about.html`, `products.html`, `support.html` 은 `deploy/tools/build.py` 로 생성합니다. 연혁·고객사·공지사항 내용은 이 파일 위쪽의 `HISTORY`, `CLIENTS`, `NOTICES` 목록을 고친 뒤 실행하세요.
+
+```bash
+python3 deploy/tools/build.py
+```
