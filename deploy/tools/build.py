@@ -21,7 +21,7 @@ def page(fname,title,desc,body,cls=''):
 <body class="{cls}">
 <header class="header" id="header">
   <div class="container nav">
-    <a href="index.html" class="logo"><img src="logo.svg" alt="D&amp;D Comms 디앤디컴즈" height="48"></a>
+    <a href="index.html" class="logo"><img src="logo.svg" alt="D&amp;D Comms" height="48"></a>
     <nav id="menu">
       <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
       <div class="dd"><a href="support.html" class="top">고객지원</a><div class="sub">{nav('support.html#notice','공지사항')}{nav('support.html#inquiry','견적 및 상담요청')}</div></div>
@@ -37,7 +37,7 @@ def page(fname,title,desc,body,cls=''):
 <footer class="footer">
   <div class="container">
     <div class="fl">
-      <a href="index.html" class="logo"><img src="logo-dark.svg" alt="D&amp;D Comms 디앤디컴즈" height="48"></a>
+      <a href="index.html" class="logo"><img src="logo-dark.svg" alt="D&amp;D Comms" height="48"></a>
       <p>디앤디컴즈 주식회사 · 대표자 구자현 · 사업자등록번호 572-86-00829 · 통신판매업 신고번호 2025-서울중랑-0379<br>{ADDR}<br>전화 070-8279-4231 · 이메일 jason@dndcomms.co.kr</p>
       <small>© 2026 D&amp;D COMMS Co., Ltd. All rights reserved.</small>
     </div>
