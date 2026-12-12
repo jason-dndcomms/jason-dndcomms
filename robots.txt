@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /send_mail.php
+Disallow: /deploy/
+
+Sitemap: https://www.dndcomms.co.kr/sitemap.xml

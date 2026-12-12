@@ -3,7 +3,27 @@ import os
 OUT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 저장소 루트
 MARK='<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#1f3f9e"/></linearGradient><linearGradient id="da" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fa0ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="db" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#2fe6a8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#dbg)"/><path fill="url(#da)" fill-rule="evenodd" d="M14 16h10a16 16 0 0 1 0 32H14zM21 23v18h3a9 9 0 0 0 0-18z"/><path fill="url(#db)" fill-rule="evenodd" opacity=".92" d="M50 16H40a16 16 0 0 0 0 32h10zM43 23v18h-3a9 9 0 0 1 0-18z"/><circle cx="32" cy="32" r="3.2" fill="#fff"/></svg>'
 ADDR='서울시 중랑구 동일로157길 19, 기영빌딩 3층 310호 (묵동)'
+SITE='https://www.dndcomms.co.kr'
+KEYWORDS='디앤디컴즈,D&D COMMS,프랜허브,FranHub,이심월드,eSIM,해외 eSIM,프랜차이즈 운영 플랫폼,SaaS,PaaS,소프트웨어 개발,맞춤 개발,시스템 통합,전자상거래'
+import json
+def ld(fname,title):
+    url=SITE+('/' if fname=='index.html' else '/'+fname)
+    org={"@type":"Organization","@id":SITE+"/#org","name":"디앤디컴즈 주식회사","alternateName":["디앤디컴즈","D&D COMMS"],"url":SITE+"/","logo":SITE+"/logo.png","foundingDate":"2017-10-19","founder":{"@type":"Person","name":"구자현"},"description":"프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 서비스 이심월드, SaaS·PaaS와 맞춤 소프트웨어 개발을 제공하는 IT 기업","email":"jason@dndcomms.co.kr","telephone":"+82-70-8279-4231","address":{"@type":"PostalAddress","streetAddress":"동일로157길 19, 기영빌딩 3층 310호 (묵동)","addressLocality":"중랑구","addressRegion":"서울특별시","addressCountry":"KR"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+82-70-8279-4231","email":"jason@dndcomms.co.kr","availableLanguage":["ko"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}}],"sameAs":["https://franhub.kr","https://esimworld.kr"]}
+    g=[org]
+    if fname=='index.html':
+        g.append({"@type":"WebSite","@id":SITE+"/#web","url":SITE+"/","name":"디앤디컴즈 D&D COMMS","inLanguage":"ko-KR","publisher":{"@id":SITE+"/#org"}})
+        g.append({"@type":"ItemList","name":"사업분야","itemListElement":[
+            {"@type":"ListItem","position":1,"name":"프랜허브 FranHub","url":"https://franhub.kr"},
+            {"@type":"ListItem","position":2,"name":"이심월드 eSIM World","url":"https://esimworld.kr"},
+            {"@type":"ListItem","position":3,"name":"SaaS·PaaS·맞춤 개발","url":SITE+"/products.html"}]})
+    else:
+        g.append({"@type":"BreadcrumbList","itemListElement":[
+            {"@type":"ListItem","position":1,"name":"홈","item":SITE+"/"},
+            {"@type":"ListItem","position":2,"name":title.split(' | ')[0],"item":url}]})
+        g.append({"@type":"WebPage","url":url,"name":title,"inLanguage":"ko-KR","isPartOf":{"@id":SITE+"/#web"}})
+    return json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))
 def page(fname,title,desc,body,cls=''):
+    url=SITE+('/' if fname=='index.html' else '/'+fname); jsonld=ld(fname,title)
     nav=lambda h,t:f'<a href="{h}">{t}</a>'
     html=f'''<!DOCTYPE html>
 <html lang="ko">
@@ -12,7 +32,27 @@ def page(fname,title,desc,body,cls=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="{KEYWORDS}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0d1b3e">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="디앤디컴즈 D&amp;D COMMS">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{jsonld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -185,6 +225,7 @@ CLIENT_SECTION=f'''<section class="section" id="clients">
 # ---------- HOME ----------
 home=f'''
 <section class="hero" id="hero">
+  <h1 class="sr">디앤디컴즈 D&amp;D COMMS – 프랜허브, 이심월드, SaaS·PaaS 서비스 기업</h1>
   <div class="slides">
     <div class="slide on s1"><div class="container sl">
       <div class="txt"><p class="eyebrow">FRANCHISE PLATFORM · SaaS / PaaS</p><h2>프랜차이즈 운영,<br><em>이제 한 번에.</em></h2><p>홈페이지, 가맹 계약, 발주, 정산, SV 점검까지<br>하나의 계정으로 관리하는 구독형 올인원 플랫폼 <b>프랜허브</b></p><a class="btn primary" href="products.html#franhub">자세히 보기</a></div>
@@ -320,7 +361,7 @@ about=sub('ABOUT US','회사소개','회사소개')+f'''
   </div>
 </section>
 '''
-page('about.html','회사소개 | 디앤디컴즈','디앤디컴즈 회사소개, 연혁, 고객사, 인재채용, 찾아오시는 길',about)
+page('about.html','회사소개 | 디앤디컴즈','디앤디컴즈는 2017년 설립된 소프트웨어 개발·시스템 통합·전자상거래 IT 기업입니다. 회사 소개, 연혁, 고객사, 인재채용, 서울 중랑구 찾아오시는 길을 안내합니다.',about)
 
 # ---------- SUPPORT ----------
 support=sub('SUPPORT','고객지원','고객지원')+f'''
@@ -334,5 +375,11 @@ support=sub('SUPPORT','고객지원','고객지원')+f'''
   </div>
 </section>
 '''
-page('support.html','고객지원 | 디앤디컴즈','공지사항, 견적 및 상담요청',support)
+page('support.html','고객지원 | 디앤디컴즈','디앤디컴즈 공지사항과 견적·도입 상담 문의. 프랜허브, 이심월드, SaaS·PaaS 및 맞춤 소프트웨어 개발 상담을 평일 09:00–18:00에 받습니다.',support)
+import datetime
+today=datetime.date.today().isoformat()
+pages=[('/',1.0,'weekly'),('/products.html',0.9,'monthly'),('/about.html',0.7,'monthly'),('/support.html',0.7,'weekly')]
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u,pr,c in pages)+'</urlset>\n'
+open(os.path.join(OUT,'sitemap.xml'),'w').write(sm)
+open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nDisallow: /send_mail.php\nDisallow: /deploy/\n\nSitemap: {SITE}/sitemap.xml\n')
 print('ok')

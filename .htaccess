@@ -4,3 +4,20 @@ RedirectMatch 404 ^/deploy(/|$)
 <FilesMatch "^(\.htaccess|\.gitignore|README\.md)$">
   Require all denied
 </FilesMatch>
+
+# SEO/성능: 압축 및 정적 파일 캐시 (모듈이 없으면 무시)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 10 minutes"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
