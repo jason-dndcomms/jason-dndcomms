@@ -32,12 +32,13 @@ if (hero) {
 
 // 문의 폼 → 이메일 전송 (send_mail.php)
 const form = document.getElementById('form');
+const loadedAt = Date.now();  // 봇 방지: 페이지를 연 시각
 if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
   const ok = document.getElementById('ok'), btn = form.querySelector('button');
   btn.disabled = true; ok.hidden = false; ok.textContent = '전송 중입니다...';
   try {
-    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: (() => { const fd = new FormData(form); fd.append('_t', String(Date.now() - loadedAt)); return fd; })() });
     const d = await r.json();
     ok.textContent = d.message;
     if (d.ok) form.reset();

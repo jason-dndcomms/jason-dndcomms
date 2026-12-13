@@ -85,6 +85,9 @@ function smtp_send(array $c, string $to, string $replyTo, string $subject, strin
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(false, '잘못된 요청입니다.', 405);
 if (clean('_honey', 50) !== '') out(true, '접수되었습니다.'); // 스팸봇은 성공처럼 응답
+// 봇 방지 1: 폼을 연 뒤 3초 안에 제출했거나, 소요시간 값이 없으면(JS 미실행) 봇으로 보고 조용히 버린다
+$elapsed = (int)clean('_t', 20);
+if ($elapsed < 3000) out(true, '접수되었습니다.');
 
 $name  = oneLine(clean('name', 100));
 $email = oneLine(clean('email', 150));
@@ -103,8 +106,16 @@ if (!is_array($cfg) || empty($cfg['host']) || empty($cfg['from']) || empty($cfg[
     out(false, '메일 설정이 아직 완료되지 않았습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.', 500);
 }
 
-// 간단한 도배 방지: 같은 IP 30초 1회
+// 봇 방지 2: 문의 내용에 링크가 3개 이상이면 거절 (실제 문의에는 링크가 거의 없음)
+if (preg_match_all('~(https?://|www\\.)~i', $name . ' ' . $msg) >= 3) {
+    out(false, '링크는 2개까지만 넣을 수 있습니다. 링크를 줄이거나 메일로 보내 주세요.', 422);
+}
+
+// 간단한 도배 방지: 같은 IP 30초 1회, 하루 5회
 $ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$cnt  = sys_get_temp_dir() . '/dnd_contact_day_' . md5($ip . date('Ymd'));
+$n    = is_file($cnt) ? (int)@file_get_contents($cnt) : 0;
+if ($n >= 5) out(false, '오늘 접수 가능한 횟수를 초과했습니다. 내일 다시 시도하거나 jason@dndcomms.co.kr 로 보내 주세요.', 429);
 $lock = sys_get_temp_dir() . '/dnd_contact_' . md5($ip);
 if (is_file($lock) && time() - (int)filemtime($lock) < 30) out(false, '잠시 후 다시 시도해 주세요.', 429);
 @touch($lock);
@@ -120,4 +131,5 @@ try {
     error_log('[send_mail] ' . $e->getMessage());   // 상세 원인은 Apache error_log 에만 기록
     out(false, '메일 발송에 실패했습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.', 500);
 }
+@file_put_contents($cnt, (string)($n + 1), LOCK_EX);
 out(true, '문의가 접수되었습니다. 빠르게 연락드리겠습니다.');
