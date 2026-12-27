@@ -63,7 +63,7 @@ def page(fname,title,desc,body,cls=''):
   <div class="container nav">
     <a href="index.html" class="logo"><img src="logo.svg" alt="D&amp;D Comms" height="48"></a>
     <nav id="menu">
-      <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
+      <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#suite','SaaS 서비스 모음')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
       <div class="dd"><a href="support.html" class="top">고객지원</a><div class="sub">{nav('support.html#notice','공지사항')}{nav('support.html#inquiry','견적 및 상담요청')}</div></div>
       <div class="dd"><a href="about.html" class="top">회사소개</a><div class="sub">{nav('about.html#intro','회사소개')}{nav('about.html#history','회사연혁')}{nav('about.html#clients','고객사')}{nav('about.html#careers','인재채용')}{nav('about.html#location','찾아오시는 길')}</div></div>
       <a href="support.html#inquiry" class="btn-sm">견적·상담 요청</a>
@@ -246,10 +246,11 @@ home=f'''
 
 <section class="section">
   <div class="container">
-    <div class="head c reveal"><p class="eyebrow">BUSINESS AREAS</p><h2>사업분야</h2><p class="sub">프랜차이즈 운영 플랫폼부터 글로벌 eSIM, 맞춤 개발까지 디앤디컴즈의 세 가지 사업입니다.</p></div>
+    <div class="head c reveal"><p class="eyebrow">BUSINESS AREAS</p><h2>사업분야</h2><p class="sub">프랜차이즈 운영 플랫폼부터 글로벌 eSIM, 맞춤 개발까지 디앤디컴즈의 사업입니다.</p></div>
     <div class="sol">
       <a class="scard reveal" href="products.html#franhub"><span class="tg">SaaS · PaaS</span><h3>프랜허브</h3><p>프랜차이즈 본사·가맹점 통합 운영 플랫폼</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#esim"><span class="tg">GLOBAL eSIM</span><h3>이심월드</h3><p>전 세계 어디서나 끊김없이 쓰는 글로벌 데이터 eSIM 서비스</p><b>VIEW MORE →</b></a>
+      <a class="scard reveal" href="products.html#suite"><span class="tg">SaaS · COMING SOON</span><h3>SaaS 서비스 모음</h3><p>창업부터 성장까지, 작고 선명한 B2B 서비스를 차례로 선보입니다</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#custom"><span class="tg">CUSTOM</span><h3>맞춤 개발 · 운영</h3><p>웹·앱·시스템 개발과 클라우드 운영</p><b>VIEW MORE →</b></a>
     </div>
   </div>
@@ -313,6 +314,26 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
   </div>
 </section>
 
+<section class="section tint" id="suite">
+  <div class="container">
+    <div class="head c reveal"><span class="tg">SaaS · COMING SOON</span><h2>SaaS 서비스 모음</h2><p class="sub">프랜허브에 이어, 사업을 하며 마주치는 일을 덜어 주는 작은 서비스들을 하나씩 선보입니다.</p></div>
+    <div class="fgrid g3">
+      <div class="fc reveal"><i>🧩</i><h3>서비스마다 독립된 브랜드</h3><p>각 서비스는 고유한 이름과 컨셉으로 출시되어, 필요한 것만 골라 부담 없이 시작할 수 있습니다.</p></div>
+      <div class="fc reveal"><i>🧭</i><h3>창업에서 성장까지</h3><p>창업, 브랜딩, 마케팅, 영업, 운영, 재무·세무, 인사 등 기업 활동 전반의 업무를 다룹니다. (모두 기업 대상)</p></div>
+      <div class="fc reveal"><i>🔗</i><h3>함께 쓰면 더 편하게</h3><p>서비스들은 같은 기반 위에서 만들어져, 여러 서비스를 함께 써도 일관된 방식으로 이용할 수 있습니다.</p></div>
+    </div>
+    <h3 class="sh">모든 서비스가 공유하는 기반</h3>
+    <div class="fgrid">
+      <div class="fc reveal"><i>🔒</i><h3>고객사별 데이터 분리</h3><p>고객사마다 데이터를 나누어 보관합니다.</p></div>
+      <div class="fc reveal"><i>💬</i><h3>카카오 알림톡</h3><p>고객에게 보내는 안내를 알림톡으로 발송합니다.</p></div>
+      <div class="fc reveal"><i>💳</i><h3>카드 정기결제</h3><p>구독형 서비스를 카드 정기결제로 이용합니다.</p></div>
+      <div class="fc reveal"><i>🧾</i><h3>변경 기록</h3><p>누가 언제 무엇을 바꿨는지 기록으로 남깁니다.</p></div>
+    </div>
+    <p class="note">※ 서비스 이름, 요금, 출시 일정은 확정되는 대로 이곳과 공지사항에 안내합니다.</p>
+    <div class="cta-band reveal"><div><h3>출시 소식이 궁금하신가요?</h3><p>관심 있는 서비스나 필요한 기능을 남겨 주시면 참고하겠습니다.</p></div><a class="btn primary" href="support.html#inquiry">문의 남기기</a></div>
+  </div>
+</section>
+
 <section class="section" id="custom">
   <div class="container">
     <div class="head c reveal"><span class="tg">SaaS · PaaS · CUSTOM</span><h2>SaaS · PaaS 구축 및 맞춤 개발</h2><p class="sub">자체 서비스 운영 경험을 바탕으로 고객사의 플랫폼을 함께 만듭니다.</p></div>
@@ -325,7 +346,7 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
   </div>
 </section>
 '''
-page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS·PaaS 구축 및 맞춤 개발',products)
+page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS 서비스 모음, SaaS·PaaS 구축 및 맞춤 개발',products)
 
 # ---------- ABOUT ----------
 about=sub('ABOUT US','회사소개','회사소개')+f'''
