@@ -75,8 +75,8 @@ main{padding-top:74px}
 .dots i{width:10px;height:10px;border-radius:99px;background:#ffffff55;cursor:pointer;transition:.3s}.dots i.on{width:34px;background:var(--acc)}
 
 /* home */
-.sol{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.scard{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px 32px;transition:.3s;position:relative;overflow:hidden}
+.sol{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.scard{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 26px;transition:.3s;position:relative;overflow:hidden}
 .scard::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--pri),var(--acc));transition:.4s}
 .scard:hover{transform:translateY(-8px);box-shadow:0 22px 50px #2f6bff22}.scard:hover::after{width:100%}
 .scard h3{font-size:1.6rem;margin-bottom:8px}.scard p{color:var(--mut);min-height:56px}.scard b{font-family:'Space Grotesk';font-size:.85rem;color:var(--pri);letter-spacing:.1em}
