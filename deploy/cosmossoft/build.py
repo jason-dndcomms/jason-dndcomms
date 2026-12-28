@@ -182,7 +182,7 @@ def head(no, en, title, sub=""):
 
 def page(lang):
     t = T[lang]; c = t["c"]; x = X[lang]
-    nums = [(len(PROJECTS), ""), (len(LOGOS), ""), (len(x["sol"]), ""), (100, "%")]
+    nums = [(len(PROJECTS), ""), (10, "+"), (len(x["sol"]), ""), (100, "%")]
     stats = "".join(f'<li><b><span data-count="{n}">{n}</span>{u}</b>{lb}</li>' for (n, u), lb in zip(nums, x["stats"]))
     sol = "".join(f'<article class="card reveal"><small>0{i+1}</small><h3>{n}</h3><p>{d}</p><ul>{"".join(f"<li>{g}</li>" for g in tags)}</ul></article>'
                   for i, (n, d, tags) in enumerate(x["sol"]))
@@ -215,7 +215,7 @@ def page(lang):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="http://www.cosmossoft.co.kr/new/img/office.jpg">
+<meta property="og:image" content="https://www.cosmossoft.co.kr/new/img/office.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
