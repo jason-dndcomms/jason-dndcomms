@@ -329,7 +329,7 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
       <div class="fc reveal"><span class="tg">준비 중</span><h3>근태 · 연차 관리</h3><p>출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산</p></div>
       <div class="fc reveal"><span class="tg">준비 중</span><h3>개인사업자 장부</h3><p>매출·매입 장부를 쉽게</p></div>
       <div class="fc reveal"><span class="tg">준비 중</span><h3>견적 · 청구 관리</h3><p>견적서, 거래명세서, 청구서 발행</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>스튜디오 예약 · 회원권</h3><p>예약과 회원권 관리</p></div>
+      <div class="fc reveal"><span class="tg">준비 중</span><h3>스튜디오 예약 · 회원권</h3><p>요가·필라테스·PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p></div>
     </div>
     <p class="note">※ 위 서비스는 모두 준비 중이며, 서비스 이름과 기능, 요금, 출시 일정은 확정되는 대로 안내합니다.</p>
     <h3 class="sh">모든 서비스가 공유하는 기반</h3>
