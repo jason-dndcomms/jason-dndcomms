@@ -182,7 +182,7 @@ def head(no, en, title, sub=""):
 
 def page(lang):
     t = T[lang]; c = t["c"]; x = X[lang]
-    nums = [(len(PROJECTS), ""), (10, "+"), (len(x["sol"]), ""), (100, "%")]
+    nums = [(30, "+"), (20, "+"), (10, "+"), (100, "%")]  # 프로젝트 · 고객사 · 솔루션 분야 · 엔지니어
     stats = "".join(f'<li><b><span data-count="{n}">{n}</span>{u}</b>{lb}</li>' for (n, u), lb in zip(nums, x["stats"]))
     sol = "".join(f'<article class="card reveal"><small>0{i+1}</small><h3>{n}</h3><p>{d}</p><ul>{"".join(f"<li>{g}</li>" for g in tags)}</ul></article>'
                   for i, (n, d, tags) in enumerate(x["sol"]))
