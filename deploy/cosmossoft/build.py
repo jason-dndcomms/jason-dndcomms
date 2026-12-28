@@ -5,8 +5,8 @@ from html import escape as e
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-# 상시채용 배너의 사람인 링크 — 새 공고나 기업 페이지가 생기면 여기만 바꾸세요
-SARAMIN = "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=53658746&view_type=search"
+# 상시채용 배너의 사람인 링크 — 바뀌면 여기만 고치세요
+SARAMIN = "https://www.saramin.co.kr/zf_user/company-info/view?csn=aTBtQWkxWFRjTFVBeDZTT3BBTUI4QT09"
 
 # (고객사 키, 기간, 국문 프로젝트명, 영문 프로젝트명) — 최신순은 시작월 기준
 PROJECTS = [
