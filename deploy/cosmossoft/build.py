@@ -10,6 +10,7 @@ SARAMIN = "https://www.saramin.co.kr/zf_user/company-info/view?csn=aTBtQWkxWFRjT
 
 # (고객사 키, 기간, 국문 프로젝트명, 영문 프로젝트명) — 최신순은 시작월 기준
 PROJECTS = [
+    ("aia", "26.05 ~ 26.12", "Exstream to OZ 전환 프로젝트", "Exstream to OZ Migration Project"),
     ("aia", "26.03 ~ 26.08", "POM Operating Model Shift Project", "POM Operating Model Shift Project"),
     ("aia", "25.08 ~ 26.04", "녹취통합시스템 재 구축", "VRBS Project"),
     ("aia", "25.07 ~ 26.07", "차세대 프로젝트 NGSP(One Sales SmartScript) 개발", "NGSP(One Sales SmartScript) Project"),
@@ -168,6 +169,13 @@ X = {
       ("Vận hành · Bảo trì","Tiếp tục hỗ trợ kỹ thuật và bảo trì sau khi triển khai.")]),
 }
 
+# AI 섹션 (제목, 설명, 꼬리표, 항목) — 아직 검토 단계이므로 실적처럼 쓰지 않습니다
+AI = {
+    'ko': ('AI, <em>할 수 있는 것부터</em>', '현장의 업무에 맞춰 AI를 적용할 수 있는 영역부터 차근차근 검토하고 제안합니다.', '적용 검토 분야', [('상담 녹취 텍스트화 · 요약', '녹취를 글로 바꾸고 핵심 내용을 요약해 상담 후처리 시간을 줄이는 방안'), ('상담 품질(QA) 점검 보조', '필수 안내 누락 가능성이 있는 상담을 먼저 골라 담당자의 확인을 돕는 방안'), ('상담 스크립트 · 음성 안내', '기존 스마트스크립트·TTS 연동에 AI를 더해 상담사를 지원하는 방안'), ('개발 · 운영 업무 지원', '코드 검토, 문서 정리, 장애 로그 분석에 AI 도구를 활용하는 방안')]),
+    'en': ('AI, <em>starting with what we can</em>', 'We review and propose AI step by step, beginning where it fits the actual work.', 'Area under review', [('Call transcription &amp; summaries', 'Turn call recordings into text and summaries to cut after-call work.'), ('Call quality (QA) assistance', 'Flag calls that may be missing required notices so reviewers can check them first.'), ('Scripts &amp; voice guidance', 'Add AI to existing smart script and TTS integration to support agents.'), ('Development &amp; operations', 'Use AI tools for code review, documentation and incident log analysis.')]),
+    'vn': ('AI, <em>bắt đầu từ điều làm được</em>', 'Chúng tôi xem xét và đề xuất ứng dụng AI từng bước, phù hợp với nghiệp vụ thực tế.', 'Lĩnh vực đang xem xét', [('Chuyển ghi âm thành văn bản · tóm tắt', 'Chuyển ghi âm cuộc gọi thành văn bản và tóm tắt để giảm thời gian xử lý sau cuộc gọi.'), ('Hỗ trợ kiểm tra chất lượng (QA)', 'Lọc trước các cuộc gọi có thể thiếu thông báo bắt buộc để nhân viên kiểm tra.'), ('Kịch bản · hướng dẫn bằng giọng nói', 'Bổ sung AI vào kịch bản thông minh và TTS hiện có để hỗ trợ tư vấn viên.'), ('Phát triển · vận hành', 'Dùng công cụ AI để rà soát mã, soạn tài liệu và phân tích log sự cố.')]),
+}
+
 def head(no, en, title, sub=""):
     sub = f'<p class="lead">{sub}</p>' if sub else ""
     return f'<header class="shead reveal"><p class="eyebrow"><span>{no}</span>{en}</p><h2>{title}</h2>{sub}</header>'
@@ -182,9 +190,11 @@ def page(lang):
     steps = "".join(f'<li class="reveal"><b>0{i+1}</b><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(x["pr"]))
     langs = "".join(f'<a href="{v["file"]}"{" class=on" if k == lang else ""}>{k.upper()}</a>' for k, v in T.items())
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in
-                  [("intro","Introduction"),("business","Business"),("solution","Solution"),("portfolio","Portfolio"),("process","Process"),("welfare","Welfare"),("client","Client")])
+                  [("intro","Introduction"),("business","Business"),("solution","Solution"),("ai","AI"),("portfolio","Portfolio"),("process","Process"),("welfare","Welfare"),("client","Client")])
     biz = "".join(f'<article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg>'
                   f'<small>0{i+1}</small><h3>{n}</h3><p>{t["biz"][i]}</p></article>' for i, n in enumerate(SERVICES))
+    ah, ap, atag, items = AI[lang]
+    ai = "".join(f'<li class="reveal"><span>{atag}</span><h3>{a}</h3><p>{b}</p></li>' for a, b in items)
     used = list(dict.fromkeys(p[0] for p in PROJECTS))
     filters = f'<button class="on" data-f="all">{t["all"]} <i>{len(PROJECTS)}</i></button>' + "".join(
         f'<button data-f="{k}">{CLIENT_NAMES[k][c]} <i>{sum(p[0]==k for p in PROJECTS)}</i></button>' for k in used)
@@ -259,30 +269,34 @@ def page(lang):
   <div class="wrap">{head("03", "SOLUTION", x["sol_h"], x["sol_p"])}<div class="sols">{sol}</div></div>
 </section>
 
+<section class="sec aisec" id="ai">
+  <div class="wrap">{head("04", "AI", ah, ap)}<ul class="ai">{ai}</ul></div>
+</section>
+
 <section class="sec alt" id="why">
   <div class="wrap split top-split">
-    <div>{head("04", "WHY US", x["why_h"])}</div>
+    <div>{head("05", "WHY US", x["why_h"])}</div>
     <ol class="why">{why}</ol>
   </div>
 </section>
 
 <section class="sec" id="portfolio">
-  <div class="wrap">{head("05", "PORTFOLIO", t["pf_h"])}
+  <div class="wrap">{head("06", "PORTFOLIO", t["pf_h"])}
     <div class="filters">{filters}</div>
     <ol class="pjs">{pj}</ol>
   </div>
 </section>
 
 <section class="sec alt" id="process">
-  <div class="wrap">{head("06", "PROCESS", x["pr_h"], x["pr_p"])}<ol class="steps">{steps}</ol></div>
+  <div class="wrap">{head("07", "PROCESS", x["pr_h"], x["pr_p"])}<ol class="steps">{steps}</ol></div>
 </section>
 
 <section class="sec" id="welfare">
-  <div class="wrap">{head("07", "WELFARE", t["wf_h"], t["wf_p"])}<ul class="wf">{wf}</ul></div>
+  <div class="wrap">{head("08", "WELFARE", t["wf_h"], t["wf_p"])}<ul class="wf">{wf}</ul></div>
 </section>
 
 <section class="sec alt" id="client">
-  <div class="wrap">{head("08", "CLIENT", t["cl_h"], t["cl_p"])}</div>
+  <div class="wrap">{head("09", "CLIENT", t["cl_h"], t["cl_p"])}</div>
   <div class="marquee"><ul>{logos}</ul><ul aria-hidden="true">{logos}</ul></div>
   <div class="wrap">
     <div class="cta reveal"><h2>{t["contact_h"]}</h2><a class="btn fill" href="tel:{tel}">{t["call"]} · {t["tel_no"]}</a></div>
