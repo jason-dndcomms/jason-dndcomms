@@ -41,7 +41,7 @@ ICONS = [
 
 T = {
  "ko": dict(file="index.html", html="ko", c=0,
-  title="코스모스소프트(주) | Creative & Innovative Finance Sales",
+  title="코스모스소프트(주) | A better way to think.",
   desc="코스모스소프트는 보험·금융 TM/영업 시스템의 통합, 운영, 솔루션, 콜센터 컨설팅을 제공하는 전문가 집단입니다.",
   tagline="혁신적인 디지털 파트너!", cta="포트폴리오 보기", cta2="회사 소개",
   intro_h="세상의 변화를 이끌<br><em>위대한 여정</em>",
@@ -64,7 +64,7 @@ T = {
   hire=("상시채용","코스모스소프트(주)와 함께할 훌륭한 동료를 기다립니다.","채용지원하러가기"), ceo="대표이사 최우근",
   addr="서울특별시 종로구 종로 88, 8층", tel="대표전화", fax="팩스", tel_no="02-723-8881", fax_no="02-723-8882"),
  "en": dict(file="en.html", html="en", c=1,
-  title="Cosmossoft Inc. | Creative & Innovative Finance Sales",
+  title="Cosmossoft Inc. | A better way to think.",
   desc="Cosmossoft provides system integration, operation, solutions and call center consulting for finance sales.",
   tagline="Innovative digital partner!", cta="View portfolio", cta2="About us",
   intro_h="A <em>great journey</em><br>that changes the world",
@@ -87,7 +87,7 @@ T = {
   hire=("We are always hiring","Cosmossoft is looking for great colleagues.","Apply now"),
   addr="8F, 88, Jong-ro, Jongno-gu, Seoul, Republic of Korea", tel="Phone", fax="Fax", tel_no="+82-2-723-8881", fax_no="+82-2-723-8882"),
  "vn": dict(file="vn.html", html="vi", c=1,
-  title="Cosmossoft Inc. | Creative & Innovative Finance Sales",
+  title="Cosmossoft Inc. | A better way to think.",
   desc="Cosmossoft cung cấp tích hợp, vận hành hệ thống, giải pháp và tư vấn trung tâm cuộc gọi.",
   tagline="Đối tác kỹ thuật số sáng tạo", cta="Xem danh mục đầu tư", cta2="Giới thiệu",
   intro_h="Một <em>hành trình tuyệt vời</em><br>thay đổi thế giới",
@@ -215,7 +215,10 @@ def page(lang):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="https://www.cosmossoft.co.kr/new/img/office.jpg">
+<meta property="og:url" content="https://www.cosmossoft.co.kr/new/{"" if lang == "ko" else t["file"]}">
+<meta property="og:image" content="https://www.cosmossoft.co.kr/new/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
