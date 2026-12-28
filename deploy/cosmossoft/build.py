@@ -110,15 +110,79 @@ T = {
   addr="8F, 88, Jong-ro, Jongno-gu, Seoul, Republic of Korea", tel="Điện thoại", fax="Fax", tel_no="+82-2-723-8881", fax_no="+82-2-723-8882"),
 }
 
+# 핵심 솔루션 · 강점 · 도입 절차 · 수치 문구
+X = {
+ "ko": dict(
+  slogan="솔루션을 다시 생각하다.",
+  stats=["포트폴리오 프로젝트","고객사","핵심 솔루션 분야","엔지니어 전문가그룹"],
+  sol_h="핵심 솔루션", sol_p="고객의 비즈니스 환경에 최적화된 맞춤형 IT 솔루션을 제공합니다.",
+  sol=[("TM 구축","텔레마케팅 시스템 전반을 설계·구축합니다. 아웃바운드/인바운드 콜센터 특성에 맞는 최적의 TM 환경을 제공합니다.",["아웃바운드","인바운드","IVR 연동"]),
+       ("CRM 구축","고객 데이터를 체계적으로 관리하고 고객 관계를 강화하는 CRM 시스템을 구축합니다.",["고객 이력관리","마케팅 자동화","데이터 분석"]),
+       ("상담센터 구축","컨택센터 인프라 설계부터 운영 시스템까지 원스톱으로 구축해 응대 품질과 운영 효율을 함께 높입니다.",["컨택센터 설계","상담 품질관리","멀티채널"]),
+       ("SFA 구축","영업 프로세스를 자동화하고 영업 활동을 체계적으로 지원하는 영업자동화 시스템을 구축합니다.",["영업자동화","파이프라인 관리","실적 분석"]),
+       ("보험사 시스템 개발","보험업의 복잡한 업무 규칙과 규제 환경에 특화된 시스템을 개발합니다.",["계약관리","보상처리","설계사 지원"])],
+  why_h="코스모스소프트가<br><em>다른 이유</em>",
+  why=[("전직원 엔지니어 전문가그룹","고객과의 소통부터 구축까지 기술 전문가가 직접 담당합니다."),
+       ("금융·보험 TM 현장 경험","보험사 TM·영업 시스템을 구축해 온 경험으로 현장의 요구를 정확히 이해합니다."),
+       ("고객 맞춤형 최적 솔루션","비즈니스 환경을 깊이 이해하고 요구사항에 맞는 맞춤형 솔루션을 제공합니다.")],
+  pr_h="도입 프로세스", pr_p="체계적인 4단계 프로세스로 안정적이고 신속한 구축을 지향합니다.",
+  pr=[("요구사항 분석","업무 환경과 요구사항을 심층 분석해 솔루션 방향을 수립합니다."),
+      ("솔루션 설계 · 제안","분석 결과를 바탕으로 맞춤형 설계와 상세 제안서를 드립니다."),
+      ("개발 · 구축","전문 엔지니어팀이 일정에 맞춰 체계적으로 개발·구축합니다."),
+      ("운영 · 유지보수","구축 후에도 지속적인 기술 지원과 유지보수를 제공합니다.")]),
+ "en": dict(
+  slogan="Rethinking the solution.",
+  stats=["Portfolio projects","Clients","Solution areas","Engineer specialists"],
+  sol_h="Core solutions", sol_p="IT solutions tailored to your business environment.",
+  sol=[("Telemarketing","We design and build the whole telemarketing system, fit for outbound and inbound call centers.",["Outbound","Inbound","IVR"]),
+       ("CRM","CRM systems that manage customer data systematically and strengthen customer relationships.",["Customer history","Marketing automation","Analytics"]),
+       ("Contact center","One-stop build from contact center infrastructure to operating systems, improving service quality and efficiency.",["Center design","Quality management","Multichannel"]),
+       ("SFA","Sales force automation that streamlines the sales process and supports sales activities.",["Automation","Pipeline","Performance"]),
+       ("Insurance systems","Systems specialized for the complex business rules and regulations of insurance.",["Contracts","Claims","Agent support"])],
+  why_h="What makes<br><em>Cosmossoft</em> different",
+  why=[("Every member is an engineer","Technical experts handle everything from communication to delivery."),
+       ("Finance &amp; insurance TM experience","Having built TM and sales systems for insurers, we understand what the field needs."),
+       ("Solutions tailored to you","We study your business closely and deliver a solution that fits your requirements.")],
+  pr_h="How we work", pr_p="A four-step process aimed at stable and fast delivery.",
+  pr=[("Requirements analysis","We analyze your work environment and needs to set the direction."),
+      ("Design &amp; proposal","We present a tailored design and a detailed proposal."),
+      ("Development","Our engineers build the system to schedule."),
+      ("Operation &amp; maintenance","We keep supporting and maintaining the system after launch.")]),
+ "vn": dict(
+  slogan="Tư duy mới cho giải pháp.",
+  stats=["Dự án tiêu biểu","Khách hàng","Lĩnh vực giải pháp","Đội ngũ kỹ sư"],
+  sol_h="Giải pháp cốt lõi", sol_p="Giải pháp CNTT phù hợp với môi trường kinh doanh của khách hàng.",
+  sol=[("Hệ thống TM","Thiết kế và xây dựng toàn bộ hệ thống tiếp thị qua điện thoại cho trung tâm cuộc gọi đi và đến.",["Gọi đi","Gọi đến","IVR"]),
+       ("CRM","Xây dựng hệ thống CRM quản lý dữ liệu và tăng cường quan hệ khách hàng.",["Lịch sử khách hàng","Tự động hóa tiếp thị","Phân tích"]),
+       ("Trung tâm tư vấn","Xây dựng trọn gói từ hạ tầng trung tâm liên lạc đến hệ thống vận hành.",["Thiết kế","Quản lý chất lượng","Đa kênh"]),
+       ("SFA","Hệ thống tự động hóa bán hàng hỗ trợ hoạt động kinh doanh một cách bài bản.",["Tự động hóa","Quản lý cơ hội","Phân tích doanh số"]),
+       ("Hệ thống bảo hiểm","Phát triển hệ thống chuyên biệt cho quy tắc nghiệp vụ và quy định của ngành bảo hiểm.",["Hợp đồng","Bồi thường","Hỗ trợ đại lý"])],
+  why_h="Điều làm nên khác biệt của<br><em>Cosmossoft</em>",
+  why=[("Toàn bộ nhân viên là kỹ sư","Chuyên gia kỹ thuật trực tiếp đảm nhận từ trao đổi đến triển khai."),
+       ("Kinh nghiệm TM tài chính · bảo hiểm","Từng xây dựng hệ thống TM và bán hàng cho công ty bảo hiểm, chúng tôi hiểu rõ nhu cầu thực tế."),
+       ("Giải pháp theo yêu cầu","Hiểu sâu nghiệp vụ và cung cấp giải pháp đúng với yêu cầu của bạn.")],
+  pr_h="Quy trình triển khai", pr_p="Quy trình 4 bước hướng tới triển khai ổn định và nhanh chóng.",
+  pr=[("Phân tích yêu cầu","Phân tích môi trường làm việc và yêu cầu để định hướng giải pháp."),
+      ("Thiết kế · Đề xuất","Đưa ra thiết kế phù hợp và bản đề xuất chi tiết."),
+      ("Phát triển","Đội ngũ kỹ sư xây dựng hệ thống đúng tiến độ."),
+      ("Vận hành · Bảo trì","Tiếp tục hỗ trợ kỹ thuật và bảo trì sau khi triển khai.")]),
+}
+
 def head(no, en, title, sub=""):
     sub = f'<p class="lead">{sub}</p>' if sub else ""
     return f'<header class="shead reveal"><p class="eyebrow"><span>{no}</span>{en}</p><h2>{title}</h2>{sub}</header>'
 
 def page(lang):
-    t = T[lang]; c = t["c"]
+    t = T[lang]; c = t["c"]; x = X[lang]
+    nums = [(len(PROJECTS), ""), (len(LOGOS), ""), (len(x["sol"]), ""), (100, "%")]
+    stats = "".join(f'<li><b><span data-count="{n}">{n}</span>{u}</b>{lb}</li>' for (n, u), lb in zip(nums, x["stats"]))
+    sol = "".join(f'<article class="card reveal"><small>0{i+1}</small><h3>{n}</h3><p>{d}</p><ul>{"".join(f"<li>{g}</li>" for g in tags)}</ul></article>'
+                  for i, (n, d, tags) in enumerate(x["sol"]))
+    why = "".join(f'<li class="reveal"><b>0{i+1}</b><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(x["why"]))
+    steps = "".join(f'<li class="reveal"><b>0{i+1}</b><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(x["pr"]))
     langs = "".join(f'<a href="{v["file"]}"{" class=on" if k == lang else ""}>{k.upper()}</a>' for k, v in T.items())
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in
-                  [("intro","Introduction"),("business","Business"),("portfolio","Portfolio"),("welfare","Welfare"),("client","Client")])
+                  [("intro","Introduction"),("business","Business"),("solution","Solution"),("portfolio","Portfolio"),("process","Process"),("welfare","Welfare"),("client","Client")])
     biz = "".join(f'<article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg>'
                   f'<small>0{i+1}</small><h3>{n}</h3><p>{t["biz"][i]}</p></article>' for i, n in enumerate(SERVICES))
     used = list(dict.fromkeys(p[0] for p in PROJECTS))
@@ -163,12 +227,15 @@ def page(lang):
   <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap">
     <p class="pill">{t["tagline"]}</p>
-    <h1>Creative &amp; Innovative<br><em>Finance Sales</em></h1>
-    <p class="sub">System Integration · Operation · Solution · Consulting</p>
+    <h1>A better way<br><em>to think.</em></h1>
+    <p class="slogan">{x["slogan"]}</p>
+    <p class="sub">Creative &amp; Innovative Finance Sales</p>
     <div class="btns"><a class="btn fill" href="#portfolio">{t["cta"]}</a><a class="btn" href="#intro">{t["cta2"]}</a></div>
   </div>
   <a href="#intro" class="scroll" aria-label="Scroll"><i></i></a>
 </section>
+
+<ul class="stats wrap">{stats}</ul>
 
 <section class="sec" id="intro">
   <div class="wrap split">
@@ -188,19 +255,34 @@ def page(lang):
   <div class="wrap">{head("02", "BUSINESS", t["biz_h"])}<div class="cards">{biz}</div></div>
 </section>
 
+<section class="sec" id="solution">
+  <div class="wrap">{head("03", "SOLUTION", x["sol_h"], x["sol_p"])}<div class="sols">{sol}</div></div>
+</section>
+
+<section class="sec alt" id="why">
+  <div class="wrap split top-split">
+    <div>{head("04", "WHY US", x["why_h"])}</div>
+    <ol class="why">{why}</ol>
+  </div>
+</section>
+
 <section class="sec" id="portfolio">
-  <div class="wrap">{head("03", "PORTFOLIO", t["pf_h"])}
+  <div class="wrap">{head("05", "PORTFOLIO", t["pf_h"])}
     <div class="filters">{filters}</div>
     <ol class="pjs">{pj}</ol>
   </div>
 </section>
 
-<section class="sec alt" id="welfare">
-  <div class="wrap">{head("04", "WELFARE", t["wf_h"], t["wf_p"])}<ul class="wf">{wf}</ul></div>
+<section class="sec alt" id="process">
+  <div class="wrap">{head("06", "PROCESS", x["pr_h"], x["pr_p"])}<ol class="steps">{steps}</ol></div>
 </section>
 
-<section class="sec" id="client">
-  <div class="wrap">{head("05", "CLIENT", t["cl_h"], t["cl_p"])}</div>
+<section class="sec" id="welfare">
+  <div class="wrap">{head("07", "WELFARE", t["wf_h"], t["wf_p"])}<ul class="wf">{wf}</ul></div>
+</section>
+
+<section class="sec alt" id="client">
+  <div class="wrap">{head("08", "CLIENT", t["cl_h"], t["cl_p"])}</div>
   <div class="marquee"><ul>{logos}</ul><ul aria-hidden="true">{logos}</ul></div>
   <div class="wrap">
     <div class="cta reveal"><h2>{t["contact_h"]}</h2><a class="btn fill" href="tel:{tel}">{t["call"]} · {t["tel_no"]}</a></div>

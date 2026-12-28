@@ -19,6 +19,15 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('.sec').forEach(s => spy.observe(s));
 
+// 숫자 카운트업
+if (!calm) $$('[data-count]').forEach(el => new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  o.disconnect();
+  const end = +el.dataset.count, t0 = performance.now();
+  const tick = t => { const p = Math.max(0, Math.min((t - t0) / 1200, 1)); el.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}).observe(el));
+
 // 포트폴리오 필터
 $('.filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
