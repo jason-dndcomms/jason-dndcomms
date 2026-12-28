@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # cosmossoft.co.kr HTTPS 적용 (Rocky Linux + Apache). 다른 사이트 설정은 건드리지 않습니다.
-# 사용법(서버, root):  EMAIL=알림받을주소 bash enable-ssl.sh
+# 사용법(서버, root):  bash enable-ssl.sh
+#   EMAIL=주소 를 앞에 붙이면 Let's Encrypt 계정 연락처로 등록합니다(선택).
 #   REDIRECT=0 을 앞에 붙이면 http -> https 자동 이동 없이 https 만 켭니다.
 set -euo pipefail
 
 APEX="${APEX:-cosmossoft.co.kr}"
 WWW="www.$APEX"
-EMAIL="${EMAIL:?EMAIL=주소 를 지정하세요 (인증서 만료 알림용)}"
+EMAIL="${EMAIL:-}"
 REDIRECT="${REDIRECT:-1}"
 CONF_DIRS="${CONF_DIRS:-/etc/httpd/conf /etc/httpd/conf.d}"
 DROPIN="${DROPIN:-/etc/httpd/conf.d/zz-cosmossoft-ssl.conf}"
@@ -45,7 +46,8 @@ echo "$WWW -> $WF ($WROOT)"
 command -v "$CERTBOT" >/dev/null || dnf install -y epel-release certbot mod_ssl
 ARGS=(-w "$WROOT" -d "$WWW")
 [ -n "$AF" ] && ARGS+=(-w "$AROOT" -d "$APEX")
-"$CERTBOT" certonly --webroot --non-interactive --agree-tos -m "$EMAIL" --cert-name "$WWW" \
+if [ -n "$EMAIL" ]; then CONTACT=(-m "$EMAIL"); else CONTACT=(--register-unsafely-without-email); fi
+"$CERTBOT" certonly --webroot --non-interactive --agree-tos "${CONTACT[@]}" --cert-name "$WWW" \
   --expand --keep-until-expiring --deploy-hook "systemctl reload httpd" "${ARGS[@]}"
 [ -f "$LIVE/fullchain.pem" ] || { echo "인증서가 없습니다: $LIVE" >&2; exit 1; }
 
