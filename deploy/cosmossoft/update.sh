@@ -15,6 +15,13 @@ main() {
   mkdir -p "$dst/img"
   cp "$src"/{index.html,en.html,vn.html,style.css,main.js} "$dst/"
   cp "$src"/img/* "$dst/img/"
+  # 메인 index.html 은 /new 로 보내는 파일일 때만 교체 (다른 내용이면 그대로 둠)
+  local home="${ROOT%/}/index.html"
+  if [ -f "$home" ] && grep -qE "cosmossoft-root|location\.href='/new'" "$home"; then
+    cp "$src/root.html" "$home"; echo "메인 갱신: $home"
+  else
+    echo "메인 $home 은 바꾸지 않았습니다 (/new 이동 파일이 아님)"
+  fi
   echo "갱신 완료: $dst ($(git -C "$src" log -1 --format='%h %s'))"
 }
 main; exit

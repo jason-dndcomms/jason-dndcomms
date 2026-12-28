@@ -322,3 +322,28 @@ for k, v in T.items():
     with open(os.path.join(OUT, v["file"]), "w", encoding="utf-8") as f:
         f.write(page(k))
     print(v["file"])
+
+# 메인 주소(/)용: 카카오톡 등은 스크립트를 실행하지 않으므로 미리보기 정보를 담아 /new/ 로 이동
+t = T["ko"]
+with open(os.path.join(OUT, "root.html"), "w", encoding="utf-8") as f:
+    f.write(f'''<!doctype html>
+<!-- cosmossoft-root -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(t["title"])}">
+<meta property="og:description" content="{e(t["desc"])}">
+<meta property="og:url" content="https://www.cosmossoft.co.kr/">
+<meta property="og:image" content="https://www.cosmossoft.co.kr/new/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script>location.replace('/new/' + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/new/"></noscript>
+</head>
+<body style="background:#05060f"><a href="/new/" style="color:#fff">Cosmossoft</a></body>
+</html>
+''')
+print("root.html")
