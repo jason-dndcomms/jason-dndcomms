@@ -5,6 +5,9 @@ from html import escape as e
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
+# 상시채용 배너의 사람인 링크 — 새 공고나 기업 페이지가 생기면 여기만 바꾸세요
+SARAMIN = "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=53658746&view_type=search"
+
 # (고객사 키, 기간, 국문 프로젝트명, 영문 프로젝트명) — 최신순은 시작월 기준
 PROJECTS = [
     ("aia", "26.03 ~ 26.08", "POM Operating Model Shift Project", "POM Operating Model Shift Project"),
@@ -56,7 +59,8 @@ T = {
       ("퇴직연금","임직원을 위한 퇴직연금 가입 지원"),("장기근속 포상","장기근속자 포상 제공")],
   cl_h="고객사", cl_p="코스모스소프트(주)의 고객이 되어보세요.",
   contact_h="프로젝트를 함께 시작하세요", call="전화하기",
-  company="코스모스소프트 주식회사", ceo="대표이사 최우근",
+  company="코스모스소프트 주식회사",
+  hire=("상시채용","코스모스소프트(주)와 함께할 훌륭한 동료를 기다립니다.","채용지원하러가기"), ceo="대표이사 최우근",
   addr="서울특별시 종로구 종로 88, 8층", tel="대표전화", fax="팩스", tel_no="02-723-8881", fax_no="02-723-8882"),
  "en": dict(file="en.html", html="en", c=1,
   title="Cosmossoft Inc. | Creative & Innovative Finance Sales",
@@ -79,6 +83,7 @@ T = {
   cl_h="Client", cl_p="Become a customer of Cosmossoft.",
   contact_h="Start your project with us", call="Call us",
   company="Cosmossoft Inc.", ceo="CEO Wookeun Choi",
+  hire=("We are always hiring","Cosmossoft is looking for great colleagues.","Apply now"),
   addr="8F, 88, Jong-ro, Jongno-gu, Seoul, Republic of Korea", tel="Phone", fax="Fax", tel_no="+82-2-723-8881", fax_no="+82-2-723-8882"),
  "vn": dict(file="vn.html", html="vi", c=1,
   title="Cosmossoft Inc. | Creative & Innovative Finance Sales",
@@ -101,6 +106,7 @@ T = {
   cl_h="Khách hàng", cl_p="Trở thành khách hàng của Cosmossoft.",
   contact_h="Bắt đầu dự án cùng chúng tôi", call="Gọi điện",
   company="Cosmossoft Inc.", ceo="CEO Wookeun Choi",
+  hire=("Tuyển dụng thường xuyên","Cosmossoft đang tìm kiếm những đồng nghiệp tuyệt vời.","Ứng tuyển ngay"),
   addr="8F, 88, Jong-ro, Jongno-gu, Seoul, Republic of Korea", tel="Điện thoại", fax="Fax", tel_no="+82-2-723-8881", fax_no="+82-2-723-8882"),
 }
 
@@ -170,6 +176,13 @@ def page(lang):
     <figure class="shot reveal"><img src="img/code.jpg" alt="" width="1200" height="769" loading="lazy"><figcaption>a better way to think</figcaption></figure>
   </div>
 </section>
+
+<aside class="hire" id="careers">
+  <div class="wrap"><div class="hbox reveal">
+    <div><p class="eyebrow">CAREERS</p><h2>{t["hire"][0]}</h2><p>{t["hire"][1]}</p></div>
+    <a class="btn fill" href="{e(SARAMIN)}" target="_blank" rel="noopener">{t["hire"][2]} →</a>
+  </div></div>
+</aside>
 
 <section class="sec alt" id="business">
   <div class="wrap">{head("02", "BUSINESS", t["biz_h"])}<div class="cards">{biz}</div></div>
