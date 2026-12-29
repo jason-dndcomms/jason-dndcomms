@@ -381,7 +381,7 @@ services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
 </section>
 <section class="svb" id="as" style="--h:170">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">09</span><h2>AS 접수 · 방문 관리</h2><p class="big">AS 접수와 방문 일정을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">09</span><h2>AS 접수 · 방문 관리</h2><p class="big">설치·수리·렌탈 업체가 AS 접수부터 방문 일정, 처리 결과까지 한 곳에서 관리하는 서비스</p><ul class="svf"><li>AS 접수 등록과 상태 관리(접수, 방문 예정, 처리 중, 완료, 취소)</li><li>방문 일정 등록과 변경, 같은 기사의 시간 겹침 경고</li><li>"내 일정만" 보기와 방문 시작·완료 처리</li><li>작업 전·후 현장 사진 첨부</li><li>대표, 관리자, 일반 직원 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🔧</i></div>
   </div>
 </section>
