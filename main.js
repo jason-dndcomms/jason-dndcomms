@@ -30,6 +30,27 @@ if (hero) {
   auto();
 }
 
+// 서비스 찾기(필터)
+document.querySelectorAll('[data-finder]').forEach(f => {
+  const sel = { need: '*', biz: '*' };
+  const cards = [...f.querySelectorAll('.fcard')], cnt = f.querySelector('.fcount b'), empty = f.querySelector('.fempty');
+  const apply = () => {
+    let n = 0;
+    cards.forEach(c => {
+      const nd = c.dataset.need.split('|'), bz = c.dataset.biz.split('|');
+      const ok = (sel.need === '*' || nd.includes(sel.need)) && (sel.biz === '*' || bz.includes(sel.biz) || bz.includes('*'));
+      c.classList.toggle('hide', !ok);
+      if (ok) { n++; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+    });
+    cnt.textContent = n; empty.hidden = n > 0;
+  };
+  f.querySelectorAll('.chips').forEach(row => row.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    row.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    sel[row.dataset.row] = b.dataset.v; apply();
+  }));
+});
+
 // 문의 폼 → 이메일 전송 (send_mail.php)
 const form = document.getElementById('form');
 const loadedAt = Date.now();  // 봇 방지: 페이지를 연 시각
