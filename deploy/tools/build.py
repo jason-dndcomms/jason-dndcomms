@@ -381,61 +381,61 @@ services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
 </section>
 <section class="svb" id="as" style="--h:170">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">09</span><h2>AS 접수 · 방문 관리</h2><p class="big">AS 접수와 방문 일정을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">09</span><h2>AS 접수 · 방문 관리</h2><p class="big">설치·수리·렌탈 업체가 AS 접수부터 방문 일정, 처리 결과까지 한 곳에서 관리하는 서비스</p><ul class="svf"><li>AS 접수 등록과 상태 관리(접수, 방문 예정, 처리 중, 완료, 취소)</li><li>방문 일정 등록과 변경, 같은 기사의 시간 겹침 경고</li><li>"내 일정만" 보기와 방문 시작·완료 처리</li><li>작업 전·후 현장 사진 첨부</li><li>대표, 관리자, 일반 직원 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🔧</i></div>
   </div>
 </section>
 <section class="svb" id="stock" style="--h:20">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">10</span><h2>재고 · 입출고 관리</h2><p class="big">소규모 사업장의 재고와 입출고를 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">10</span><h2>재고 · 입출고 관리</h2><p class="big">품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스</p><ul class="svf"><li>품목 등록과 입고·출고·실사 조정 기록</li><li>재고 부족 품목 목록, 재고보다 많은 출고 방지</li><li>엑셀·CSV 품목 일괄 등록과 업로드 양식</li><li>휴대폰에서 쓰는 사장님용 관리 화면</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>📦</i></div>
   </div>
 </section>
 <section class="svb" id="crm" style="--h:240">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">11</span><h2>소상공인 고객관리</h2><p class="big">소상공인의 고객 정보를 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">11</span><h2>소상공인 고객관리</h2><p class="big">미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스</p><ul class="svf"><li>고객 등록·조회·수정, 이름·전화번호 검색</li><li>방문 기록과 방문 횟수, 누적 금액 계산</li><li>다가오는 고객 생일 조회</li><li>오래 안 온 단골을 찾는 휴면 고객 점검</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>👥</i></div>
   </div>
 </section>
 <section class="svb" id="purchase" style="--h:45">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">12</span><h2>거래처 · 발주 관리</h2><p class="big">거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스</p><ul class="svf"><li>거래처 관리</li><li>발주 작성과 확정</li><li>전체·부분 입고 기록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">12</span><h2>거래처 · 발주 관리</h2><p class="big">거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스</p><ul class="svf"><li>거래처 등록과 관리</li><li>발주 작성과 확정</li><li>전체·부분 입고 기록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🛒</i></div>
   </div>
 </section>
 <section class="svb" id="groupware" style="--h:280">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">13</span><h2>소규모 팀 그룹웨어</h2><p class="big">소규모 팀을 위한 가벼운 그룹웨어</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">13</span><h2>소규모 팀 그룹웨어</h2><p class="big">공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어</p><ul class="svf"><li>공지 작성, 상단 고정, 읽음 확인</li><li>회의실 등 공용자원 예약(시간 겹침 방지)</li><li>비품 대여·반납 이력 관리</li><li>팀원 계정 추가와 사용 중지</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>💼</i></div>
   </div>
 </section>
 <section class="svb" id="carlog" style="--h:210">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">14</span><h2>차량 운행일지 · 정비</h2><p class="big">국세청 양식에 맞춘 차량 운행일지와 정비 기록 관리</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">14</span><h2>차량 운행일지 · 정비</h2><p class="big">업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스</p><ul class="svf"><li>차량 등록과 운행 기록 입력</li><li>정비 기록과 교체 예정 목록</li><li>연간 집계와 업무사용비율</li><li>CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🚗</i></div>
   </div>
 </section>
 <section class="svb" id="safety" style="--h:135">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">15</span><h2>시설 · 안전 점검</h2><p class="big">시설과 안전 점검을 체크리스트로 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">15</span><h2>시설 · 안전 점검</h2><p class="big">소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스</p><ul class="svf"><li>항목별 사진 필수 지정이 가능한 점검표</li><li>양호·지적·해당없음 체크와 사진 첨부</li><li>지적 사항 조치 기록과 미조치 목록</li><li>점검 이력과 대시보드</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>✅</i></div>
   </div>
 </section>
 <section class="svb" id="shift" style="--h:320">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">16</span><h2>교대 근무표 · 알바 스케줄</h2><p class="big">교대 근무표와 아르바이트 스케줄을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">16</span><h2>교대 근무표 · 알바 스케줄</h2><p class="big">알바·교대 근무자의 근무표를 짜서 확정하는 서비스</p><ul class="svf"><li>근무자와 근무 유형(오픈, 마감, 야간) 등록</li><li>날짜별 근무 배정과 기간 조회</li><li>같은 사람의 근무 시간 겹침 방지</li><li>관리자 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🗓️</i></div>
   </div>
 </section>
 <section class="svb" id="rental" style="--h:10">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">17</span><h2>임대 · 월세 관리</h2><p class="big">임대 물건과 월세 수납을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">17</span><h2>임대 · 월세 관리</h2><p class="big">월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스</p><ul class="svf"><li>건물·호실·계약 관리</li><li>월 청구서 자동 생성(월세와 고정 관리비)</li><li>입금 기록과 취소(일부 입금 포함)</li><li>연체 처리</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🏠</i></div>
   </div>
 </section>
 <section class="svb" id="reviews" style="--h:55">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">18</span><h2>리뷰 수집 관리</h2><p class="big">고객 리뷰를 모아서 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">18</span><h2>리뷰 수집 관리</h2><p class="big">손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스</p><ul class="svf"><li>매장 QR과 후기 링크</li><li>손님의 로그인 없는 후기 작성(별점과 의견)</li><li>후기 목록, 답글, 숨김</li><li>현황 확인</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>⭐</i></div>
   </div>
 </section>
