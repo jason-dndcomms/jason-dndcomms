@@ -193,3 +193,26 @@ main{padding-top:74px}
 @media(max-width:960px){.yr{grid-template-columns:1fr;gap:10px}.certs{grid-template-columns:1fr}.filters .exp{margin-left:0}}
 
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* services page */
+.svnav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.svnav a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:600;font-size:.92rem;transition:.25s}
+.svnav a b{font-family:'Space Grotesk';color:var(--pri);font-size:.8rem}
+.svnav a:hover{transform:translateY(-3px);box-shadow:0 10px 26px #2f6bff22}
+.svb{position:relative;overflow:hidden;color:#fff;padding:84px 0;background:linear-gradient(135deg,hsl(var(--h) 55% 14%),hsl(var(--h) 60% 28%))}
+.svb:nth-of-type(even) .svbi{flex-direction:row-reverse}
+.svb::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.35;right:6%;top:-10%;background:hsl(var(--h) 90% 55%)}
+.svbi{position:relative;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.svt{flex:1.4}
+.svn{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;opacity:.7}
+.svt h2{font-size:2.3rem;margin:6px 0 12px}.svt h2 small{font-size:1rem;opacity:.7;font-weight:500}
+.svt .big{font-size:1.15rem;color:#e3eaf8;max-width:620px}
+.svf{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:8px}
+.svf li{padding-left:22px;position:relative;color:#d3dcf1}
+.svf li::before{content:"✓";position:absolute;left:0;color:hsl(var(--h) 90% 70%);font-weight:700}
+.svt .btn{margin:22px 10px 0 0}.svf+.btn{margin-top:0}
+.svv{flex:1;display:flex;justify-content:center}
+.svv i{font-style:normal;font-size:6.5rem;width:230px;height:230px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;border:1px solid #ffffff30;box-shadow:0 0 80px hsl(var(--h) 90% 55% / .35)}
+@media(max-width:900px){.svnav{grid-template-columns:repeat(2,1fr)}.svb{padding:56px 0}.svbi,.svb:nth-of-type(even) .svbi{flex-direction:column;align-items:flex-start;gap:28px}.svt h2{font-size:1.7rem}.svv i{font-size:4rem;width:150px;height:150px}}
+.svb .btn.line{color:#fff;border-color:#ffffffaa;background:transparent}.svb .btn.line:hover{background:#ffffff22}
+.svt h2 small{color:#fff;opacity:.65}
