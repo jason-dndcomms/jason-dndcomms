@@ -239,3 +239,44 @@ main{padding-top:74px}
 .orb{font-size:7rem;width:min(300px,64vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,hsl(var(--h) 70% 45%),hsl(var(--h) 60% 14%));border:1px solid #ffffff30;box-shadow:0 0 90px hsl(var(--h) 90% 55% / .4);animation:fl 7s ease-in-out infinite}
 .dots{gap:7px}.dots i{width:8px;height:8px}.dots i.on{width:26px}
 @media(max-width:900px){.dots{gap:5px;bottom:18px}.dots i{width:7px;height:7px}.dots i.on{width:20px}.hero{min-height:700px}}
+
+/* 캐릭터 + 서비스 찾기 */
+.mas{width:min(340px,70vw);animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 22px 28px #0005)}
+.mas svg{width:100%;height:auto;display:block}
+.mas.sm{position:absolute;right:-6px;bottom:-26px;width:150px;animation-duration:5s}
+.svv .mas{width:min(300px,64vw)}
+.finder{max-width:1180px;margin:0 auto}
+.fq{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.fq>b{min-width:150px;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-2px)}
+.chip.on{background:linear-gradient(90deg,var(--pri),var(--acc));border-color:transparent;color:#fff;box-shadow:0 8px 20px #2f6bff33}
+.fcount{margin:18px 0 16px;color:var(--mut)}.fcount b{font-family:'Space Grotesk';font-size:1.5rem;color:var(--pri);margin-right:4px}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.fcard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 20px 24px;border-radius:24px;background:linear-gradient(180deg,hsl(var(--h) 90% 96%),#fff 70%);border:1.5px solid hsl(var(--h) 60% 88%);transition:.3s}
+.fcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 44px hsl(var(--h) 70% 50% / .22);border-color:hsl(var(--h) 70% 70%)}
+.fcard .fm{width:132px;margin-bottom:8px;transition:.4s}.fcard:hover .fm{transform:scale(1.1) rotate(4deg)}
+.fcard .fm svg{width:100%;height:auto;display:block}
+.fcard b{font-size:1.12rem;margin-bottom:6px}
+.fcard span{font-size:.86rem;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fcard.hide{display:none}
+.fcard.pop{animation:popin .45s both}
+@keyframes popin{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.fempty{text-align:center;color:var(--mut);padding:40px 0}.fempty a{color:var(--pri);font-weight:700}
+@media(max-width:900px){.fq>b{min-width:100%}.fgrid2{grid-template-columns:repeat(2,1fr);gap:12px}.fcard{padding:16px 12px 18px}.fcard .fm{width:96px}.fcard span{-webkit-line-clamp:4;font-size:.8rem}.mas.sm{width:100px;bottom:-16px}}
+.hcount{display:none}
+@media(max-width:900px){
+  .arr{display:grid;place-items:center;width:38px;height:38px;font-size:1.4rem;top:auto;bottom:56px;transform:none;background:#ffffff1f}
+  .prev{left:14px}.next{right:14px}
+  .hcount{display:block;position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-family:'Space Grotesk';font-weight:700;font-size:.8rem;letter-spacing:.12em;color:#ffffffb0;z-index:5}
+  .dots{bottom:20px}
+  .hero{touch-action:pan-y}
+}
+@media(max-width:900px){
+  .hero{min-height:760px}
+  .sl{grid-template-columns:1fr;gap:6px;align-content:center}
+  .vis{display:flex;order:-1;justify-content:flex-start}
+  .vis .mock,.vis .globe{display:none}
+  .mas,.mas.sm{position:static;width:128px;filter:drop-shadow(0 12px 16px #0005)}
+}

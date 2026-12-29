@@ -1,5 +1,7 @@
-import os
-import os
+import os,re,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode=True
+from mascots import mascot
 OUT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 저장소 루트
 MARK='<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#1f3f9e"/></linearGradient><linearGradient id="da" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fa0ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="db" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#2fe6a8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#dbg)"/><path fill="url(#da)" fill-rule="evenodd" d="M14 16h10a16 16 0 0 1 0 32H14zM21 23v18h3a9 9 0 0 0 0-18z"/><path fill="url(#db)" fill-rule="evenodd" opacity=".92" d="M50 16H40a16 16 0 0 0 0 32h10zM43 23v18h-3a9 9 0 0 1 0-18z"/><circle cx="32" cy="32" r="3.2" fill="#fff"/></svg>'
 ADDR='서울시 중랑구 동일로157길 19, 기영빌딩 3층 310호 (묵동)'
@@ -225,25 +227,46 @@ CLIENT_SECTION=f'''<section class="section" id="clients">
 
 HOME_SV=[('franhub', '프랜허브', '🍽️', 220), ('esim', '이심월드', '🌐', 190), ('ledger', '개인사업자 장부', '📒', 150), ('academy', '학원 · 공부방 관리', '🎓', 260), ('attend', '근태 · 연차 관리', '⏱️', 200), ('quotes', '견적 · 청구 관리', '🧾', 215), ('studio', '스튜디오 예약 · 회원권', '🧘', 300), ('stamp', '소상공인 스탬프 · 쿠폰', '🎟️', 30), ('as', 'AS 접수 · 방문 관리', '🔧', 170), ('stock', '재고 · 입출고 관리', '📦', 20), ('crm', '소상공인 고객관리', '👥', 240), ('purchase', '거래처 · 발주 관리', '🛒', 45), ('groupware', '소규모 팀 그룹웨어', '💼', 280), ('carlog', '차량 운행일지 · 정비', '🚗', 210), ('safety', '시설 · 안전 점검', '✅', 135), ('shift', '교대 근무표 · 알바 스케줄', '🗓️', 320), ('rental', '임대 · 월세 관리', '🏠', 10), ('reviews', '리뷰 수집 관리', '⭐', 55)]
 HERO_SV=[('franhub', 220, '프랜허브', '프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼', ['브랜드 홈페이지와 가맹 문의 접수', '가맹 계약 단계 관리와 만료 알림', '발주·입고, 매출·정산서', 'SV 점검과 개선 조치, 감사 로그', '가입 후 30일 체험, 무료 요금제'], '🍽️'), ('esim', 190, '이심월드', '전세계 어디서나 끊김없이 쓰는 해외여행 eSIM 서비스', ['유심 교체 없이 QR 코드로 간편 개통', '다양한 국가·지역 데이터 상품', '네이버 스마트스토어에서 구매'], '🌐'), ('ledger', 150, '개인사업자 장부', '소규모 개인사업자와 소기업을 위한 간편 장부', ['매출·매입 장부를 쉽게'], '📒'), ('academy', 260, '학원 · 공부방 관리', '공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리', ['반 편성과 수강생·보호자 관리', '반별 출결 체크', '월 수강료 청구와 납부 기록, 미납 목록'], '🎓'), ('attend', 200, '근태 · 연차 관리', '직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서', ['출퇴근 기록과 수정 이력', '휴가 신청, 승인, 반려, 취소', '사업장이 정한 규칙으로 연차 자동 계산', '월간 근태 요약과 CSV 내려받기'], '⏱️'), ('quotes', 215, '견적 · 청구 관리', '한국식 양식의 견적서, 거래명세서, 청구서를 만들고 발송부터 수주, 입금까지 관리', ['부가세 자동 계산, 면세 품목 지원', '견적에서 명세서·청구서로 이어서 작성', '발행 문서 개정본과 변경 이력', '대시보드: 이번 달 견적, 수주율, 미입금'], '🧾'), ('studio', 300, '스튜디오 예약 · 회원권', '요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리', ['횟수제, 기간제 회원권 발급과 홀딩', '주간 시간표와 정원 관리, 대기 예약', '출석 시 횟수 자동 차감', '만료 임박·잔여 소진 회원 목록'], '🧘'), ('stamp', 30, '소상공인 스탬프 · 쿠폰', '포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스', ['고객이 매장 QR로 적립, 앱 설치 불필요', '목표 스탬프 달성 시 쿠폰 자동 발행', '적립 이력과 고객 목록', '마지막 적립 1년 후 개인정보 자동 삭제'], '🎟️'), ('as', 170, 'AS 접수 · 방문 관리', '설치·수리·렌탈 업체가 AS 접수부터 방문 일정, 처리 결과까지 한 곳에서 관리하는 서비스', ['AS 접수 등록과 상태 관리(접수, 방문 예정, 처리 중, 완료, 취소)', '방문 일정 등록과 변경, 같은 기사의 시간 겹침 경고', '"내 일정만" 보기와 방문 시작·완료 처리', '작업 전·후 현장 사진 첨부', '대표, 관리자, 일반 직원 권한 구분'], '🔧'), ('stock', 20, '재고 · 입출고 관리', '품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스', ['품목 등록과 입고·출고·실사 조정 기록', '재고 부족 품목 목록, 재고보다 많은 출고 방지', '엑셀·CSV 품목 일괄 등록과 업로드 양식', '휴대폰에서 쓰는 사장님용 관리 화면'], '📦'), ('crm', 240, '소상공인 고객관리', '미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스', ['고객 등록·조회·수정, 이름·전화번호 검색', '방문 기록과 방문 횟수, 누적 금액 계산', '다가오는 고객 생일 조회', '오래 안 온 단골을 찾는 휴면 고객 점검'], '👥'), ('purchase', 45, '거래처 · 발주 관리', '거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스', ['거래처 등록과 관리', '발주 작성과 확정', '전체·부분 입고 기록'], '🛒'), ('groupware', 280, '소규모 팀 그룹웨어', '공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어', ['공지 작성, 상단 고정, 읽음 확인', '회의실 등 공용자원 예약(시간 겹침 방지)', '비품 대여·반납 이력 관리', '팀원 계정 추가와 사용 중지'], '💼'), ('carlog', 210, '차량 운행일지 · 정비', '업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스', ['차량 등록과 운행 기록 입력', '정비 기록과 교체 예정 목록', '연간 집계와 업무사용비율', 'CSV 내려받기'], '🚗'), ('safety', 135, '시설 · 안전 점검', '소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스', ['항목별 사진 필수 지정이 가능한 점검표', '양호·지적·해당없음 체크와 사진 첨부', '지적 사항 조치 기록과 미조치 목록', '점검 이력과 대시보드'], '✅'), ('shift', 320, '교대 근무표 · 알바 스케줄', '알바·교대 근무자의 근무표를 짜서 확정하는 서비스', ['근무자와 근무 유형(오픈, 마감, 야간) 등록', '날짜별 근무 배정과 기간 조회', '같은 사람의 근무 시간 겹침 방지', '관리자 권한 구분'], '🗓️'), ('rental', 10, '임대 · 월세 관리', '월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스', ['건물·호실·계약 관리', '월 청구서 자동 생성(월세와 고정 관리비)', '입금 기록과 취소(일부 입금 포함)', '연체 처리'], '🏠'), ('reviews', 55, '리뷰 수집 관리', '손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스', ['매장 QR과 후기 링크', '손님의 로그인 없는 후기 작성(별점과 의견)', '후기 목록, 답글, 숨김', '현황 확인'], '⭐')]
+FINDER_HOME_PLACEHOLDER=0
 HOME_BANNER=''.join(f'<a class="hb reveal" href="services.html#{k}" style="--h:{h}"><span>{ic}</span><b>{t}</b></a>' for k,t,ic,h in HOME_SV)
 FRAN_VIS='<div class="vis"><div class="mock"><div class="mh"><i></i><i></i><i></i><span>FranHub</span></div><div class="kpi"><div><small>이번 달 발주</small><b>128건</b></div><div><small>정산 대기</small><b>7곳</b></div><div><small>개선 조치</small><b>3건</b></div></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:95%"></i></div><p class="cap">화면 예시이며 가상의 데이터입니다.</p></div></div>'
 ESIM_VIS='<div class="vis"><div class="globe"><span></span><span></span><span></span><b>eSIM</b></div></div>'
 HEAD={'franhub':'프랜차이즈 운영,<br><em>이제 한 번에.</em>','esim':'전세계 어디서나<br><em>끊김없는 eSIM.</em>'}
 def hero_slide(n,k,h,t,d,feats,ic):
-    vis=FRAN_VIS if k=='franhub' else ESIM_VIS if k=='esim' else f'<div class="vis"><div class="orb">{ic}</div></div>'
+    vis=(FRAN_VIS[:-6]+f'<div class="mas sm">{MAS[k]}</div></div>') if k=='franhub' else (ESIM_VIS[:-6]+f'<div class="mas sm">{MAS[k]}</div></div>') if k=='esim' else f'<div class="vis"><div class="mas">{MAS[k]}</div></div>'
     head=HEAD.get(k) or f'<em>{t}</em>'
     fl=''.join(f'<li>{x}</li>' for x in feats[:4])
     ul=f'<ul class="hl">{fl}</ul>' if fl else ''
     on=' on' if n==1 else ''
     return f'<div class="slide{on} sv" style="--h:{h}"><div class="container sl"><div class="txt"><p class="eyebrow">SERVICE {n:02d} / 18</p><h2>{head}</h2><p>{d}</p>{ul}<a class="btn primary" href="services.html#{k}">자세히 보기</a></div>{vis}</div></div>'
-HERO_SLIDES=''.join(hero_slide(n,k,h,t,d,f,ic) for n,(k,h,t,d,f,ic) in enumerate(HERO_SV,1))
 HERO_DOTS='<i class="on"></i>'+'<i></i>'*17
+
+NEEDS=['고객·예약','직원·근태','돈·청구','재고·거래처','점검·운영','후기·단골']
+BIZ=['매장·카페·식당','미용·스튜디오','학원','프랜차이즈','사무실','임대','설치·수리','차량·여행']
+TAGS={'franhub':(['점검·운영','재고·거래처','돈·청구'],['프랜차이즈','매장·카페·식당']),'esim':([],['차량·여행']),'ledger':(['돈·청구'],['*']),'academy':(['고객·예약','돈·청구'],['학원']),'attend':(['직원·근태'],['*']),'quotes':(['돈·청구'],['*']),'studio':(['고객·예약'],['미용·스튜디오']),'stamp':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'as':(['고객·예약','점검·운영'],['설치·수리']),'stock':(['재고·거래처'],['매장·카페·식당','사무실']),'crm':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'purchase':(['재고·거래처'],['매장·카페·식당','사무실']),'groupware':(['직원·근태','점검·운영'],['사무실']),'carlog':(['돈·청구','점검·운영'],['차량·여행','사무실']),'safety':(['점검·운영'],['프랜차이즈','사무실','임대']),'shift':(['직원·근태'],['매장·카페·식당']),'rental':(['돈·청구'],['임대']),'reviews':(['후기·단골','고객·예약'],['매장·카페·식당','미용·스튜디오','학원'])}
+_H={k:h for k,h,t,d,f,ic in HERO_SV}
+class _M(dict):
+    def __getitem__(self,k): return mascot(k,_H[k])
+MAS=_M()
+def finder(prefix=''):
+    chips=lambda row,items:'<button type="button" class="chip on" data-v="*">전체</button>'+''.join(f'<button type="button" class="chip" data-v="{x}">{x}</button>' for x in items)
+    cards=''.join(f'<a class="fcard" href="{prefix}#{k}" style="--h:{h}" data-need="{"|".join(TAGS[k][0])}" data-biz="{"|".join(TAGS[k][1])}"><div class="fm">{MAS[k]}</div><b>{t}</b><span>{d}</span></a>' for k,h,t,d,f,ic in HERO_SV)
+    return f'''<div class="finder" data-finder>
+  <div class="fq"><b>1. 무엇이 필요하세요?</b><div class="chips" data-row="need">{chips("need",NEEDS)}</div></div>
+  <div class="fq"><b>2. 어떤 일을 하세요?</b><div class="chips" data-row="biz">{chips("biz",BIZ)}</div></div>
+  <p class="fcount" aria-live="polite"><b>18</b>개 서비스</p>
+  <div class="fgrid2">{cards}</div>
+  <p class="fempty" hidden>딱 맞는 서비스를 찾지 못했어요. 조건을 바꾸거나 <a href="support.html#inquiry">문의</a>를 남겨 주세요.</p>
+</div>'''
+FINDER_HOME=finder('services.html')
+HERO_SLIDES=''.join(hero_slide(n,k,h,t,d,f,ic) for n,(k,h,t,d,f,ic) in enumerate(HERO_SV,1))
 # ---------- HOME ----------
 home=f'''
 <section class="hero" id="hero">
   <h1 class="sr">디앤디컴즈 D&amp;D COMMS – 프랜허브, 이심월드, SaaS·PaaS 서비스 기업</h1>
   <div class="slides">{HERO_SLIDES}</div>
   <button class="arr prev" aria-label="이전">‹</button><button class="arr next" aria-label="다음">›</button>
+  <div class="hcount" aria-hidden="true">01 / 18</div>
   <div class="dots">{HERO_DOTS}</div>
 </section>
 
@@ -261,8 +284,8 @@ home=f'''
 
 <section class="section hsv">
   <div class="container">
-    <div class="head c reveal"><p class="eyebrow">18 SERVICES</p><h2>디앤디컴즈가 운영하는 18개 서비스</h2><p class="sub">필요한 서비스를 골라 보세요.</p></div>
-    <div class="hbg">{HOME_BANNER}</div>
+    <div class="head c reveal"><p class="eyebrow">FIND YOUR SERVICE</p><h2>나에게 필요한 서비스 찾기</h2><p class="sub">필요한 일과 업종을 고르면 맞는 서비스만 보여 드려요.</p></div>
+    {FINDER_HOME}
     <div class="hsvcta reveal"><a class="btn primary" href="services.html">전체 서비스 자세히 보기</a></div>
   </div>
 </section>
@@ -451,6 +474,10 @@ services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
 </section>
 <section class="section"><div class="container"><div class="cta-band reveal"><div><h3>필요한 서비스를 찾고 계신가요?</h3><p>도입 상담과 견적을 남겨 주세요. 담당자가 확인 후 연락드립니다.</p></div><a class="btn primary" href="support.html#inquiry">견적 및 상담요청</a></div></div></section>
 '''
+services=re.sub(r'<nav class="svnav">.*?</nav>',lambda m:finder(),services,flags=re.S)
+services=re.sub(r'<div class="svv reveal" aria-hidden="true"><i>.*?</i></div>',lambda m:m.group(0),services)
+for _k,_h,_t,_d,_f,_ic in HERO_SV:
+    services=re.sub(r'(<section class="svb" id="%s".*?<div class="svv reveal" aria-hidden="true">)<i>.*?</i>'%_k,lambda m,_k=_k:m.group(1)+'<div class="mas">'+MAS[_k]+'</div>',services,count=1,flags=re.S)
 page('services.html','서비스 | 디앤디컴즈','디앤디컴즈가 운영하는 18개 서비스: 프랜허브, 이심월드, 근태·연차, 견적·청구, 스튜디오 예약, 스탬프·쿠폰 등 소상공인과 소기업을 위한 서비스.',services)
 
 # ---------- ABOUT ----------
