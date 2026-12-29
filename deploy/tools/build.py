@@ -8,6 +8,8 @@ ADDR='서울시 중랑구 동일로157길 19, 기영빌딩 3층 310호 (묵동)'
 SITE='https://www.dndcomms.co.kr'
 KEYWORDS='디앤디컴즈,D&D COMMS,프랜허브,FranHub,이심월드,eSIM,해외 eSIM,프랜차이즈 운영 플랫폼,SaaS,PaaS,소프트웨어 개발,맞춤 개발,시스템 통합,전자상거래'
 import json
+import hashlib
+ASSET_V={f:hashlib.md5(open(os.path.join(OUT,f),'rb').read()).hexdigest()[:8] for f in ('style.css','main.js')}  # 파일이 바뀌면 주소도 바뀌어 캐시가 갱신됨
 def ld(fname,title):
     url=SITE+('/' if fname=='index.html' else '/'+fname)
     org={"@type":"Organization","@id":SITE+"/#org","name":"디앤디컴즈 주식회사","alternateName":["디앤디컴즈","D&D COMMS"],"url":SITE+"/","logo":SITE+"/logo.png","foundingDate":"2017-10-19","founder":{"@type":"Person","name":"구자현"},"description":"프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 서비스 이심월드, SaaS·PaaS와 맞춤 소프트웨어 개발을 제공하는 IT 기업","email":"jason@dndcomms.co.kr","telephone":"+82-70-8279-4231","address":{"@type":"PostalAddress","streetAddress":"동일로157길 19, 기영빌딩 3층 310호 (묵동)","addressLocality":"중랑구","addressRegion":"서울특별시","addressCountry":"KR"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+82-70-8279-4231","email":"jason@dndcomms.co.kr","availableLanguage":["ko"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}}],"sameAs":["https://franhub.kr","https://esimworld.kr"]}
@@ -58,7 +60,7 @@ def page(fname,title,desc,body,cls=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={ASSET_V['style.css']}">
 </head>
 <body class="{cls}">
 <header class="header" id="header">
@@ -88,7 +90,7 @@ def page(fname,title,desc,body,cls=''):
   </div>
 </footer>
 <a href="#header" class="totop" aria-label="맨 위로">▲</a>
-<script src="main.js"></script>
+<script src="main.js?v={ASSET_V['main.js']}"></script>
 </body>
 </html>
 '''
