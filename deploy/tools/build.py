@@ -63,7 +63,8 @@ def page(fname,title,desc,body,cls=''):
   <div class="container nav">
     <a href="index.html" class="logo"><img src="logo.svg" alt="D&amp;D Comms" height="48"></a>
     <nav id="menu">
-      <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#suite','SaaS 서비스 모음')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
+      <div class="dd"><a href="services.html" class="top">서비스</a><div class="sub">{nav("services.html#franhub","프랜허브")}{nav("services.html#esim","이심월드")}{nav("services.html","전체 서비스 18개")}</div></div>
+      <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
       <div class="dd"><a href="support.html" class="top">고객지원</a><div class="sub">{nav('support.html#notice','공지사항')}{nav('support.html#inquiry','견적 및 상담요청')}</div></div>
       <div class="dd"><a href="about.html" class="top">회사소개</a><div class="sub">{nav('about.html#intro','회사소개')}{nav('about.html#history','회사연혁')}{nav('about.html#clients','고객사')}{nav('about.html#careers','인재채용')}{nav('about.html#location','찾아오시는 길')}</div></div>
       <a href="support.html#inquiry" class="btn-sm">견적·상담 요청</a>
@@ -250,7 +251,7 @@ home=f'''
     <div class="sol">
       <a class="scard reveal" href="products.html#franhub"><span class="tg">SaaS · PaaS</span><h3>프랜허브</h3><p>프랜차이즈 본사·가맹점 통합 운영 플랫폼</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#esim"><span class="tg">GLOBAL eSIM</span><h3>이심월드</h3><p>전 세계 어디서나 끊김없이 쓰는 글로벌 데이터 eSIM 서비스</p><b>VIEW MORE →</b></a>
-      <a class="scard reveal" href="products.html#suite"><span class="tg">SaaS · COMING SOON</span><h3>SaaS 서비스 모음</h3><p>창업부터 성장까지, 작고 선명한 B2B 서비스를 차례로 선보입니다</p><b>VIEW MORE →</b></a>
+      <a class="scard reveal" href="services.html"><span class="tg">18 SERVICES</span><h3>디앤디컴즈 서비스</h3><p>프랜차이즈부터 근태, 예약, 견적까지 소상공인과 소기업을 위한 18개 서비스</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#custom"><span class="tg">CUSTOM</span><h3>맞춤 개발 · 운영</h3><p>웹·앱·시스템 개발과 클라우드 운영</p><b>VIEW MORE →</b></a>
     </div>
   </div>
@@ -314,36 +315,6 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
   </div>
 </section>
 
-<section class="section tint" id="suite">
-  <div class="container">
-    <div class="head c reveal"><span class="tg">SaaS · COMING SOON</span><h2>SaaS 서비스 모음</h2><p class="sub">프랜허브에 이어, 사업을 하며 마주치는 일을 덜어 주는 작은 서비스들을 하나씩 선보입니다.</p></div>
-    <div class="fgrid g3">
-      <div class="fc reveal"><i>🧩</i><h3>서비스마다 독립된 브랜드</h3><p>각 서비스는 고유한 이름과 컨셉으로 출시되어, 필요한 것만 골라 부담 없이 시작할 수 있습니다.</p></div>
-      <div class="fc reveal"><i>🧭</i><h3>창업에서 성장까지</h3><p>창업, 브랜딩, 마케팅, 영업, 운영, 재무·세무, 인사 등 기업 활동 전반의 업무를 다룹니다. (모두 기업 대상)</p></div>
-      <div class="fc reveal"><i>🔗</i><h3>함께 쓰면 더 편하게</h3><p>서비스들은 같은 기반 위에서 만들어져, 여러 서비스를 함께 써도 일관된 방식으로 이용할 수 있습니다.</p></div>
-    </div>
-    <h3 class="sh">준비 중인 서비스</h3>
-    <div class="fgrid g3">
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>소상공인 스탬프 · 쿠폰</h3><p>포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>학원 · 공부방 관리</h3><p>반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>근태 · 연차 관리</h3><p>출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>개인사업자 장부</h3><p>매출·매입 장부를 쉽게</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>견적 · 청구 관리</h3><p>한국식 양식의 견적서·거래명세서·청구서를 만들고, 발송부터 수주·입금까지 관리</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>스튜디오 예약 · 회원권</h3><p>요가·필라테스·PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p></div>
-    </div>
-    <p class="note">※ 위 서비스는 모두 준비 중이며, 서비스 이름과 기능, 요금, 출시 일정은 확정되는 대로 안내합니다.</p>
-    <h3 class="sh">모든 서비스가 공유하는 기반</h3>
-    <div class="fgrid">
-      <div class="fc reveal"><i>🔒</i><h3>고객사별 데이터 분리</h3><p>고객사마다 데이터를 나누어 보관합니다.</p></div>
-      <div class="fc reveal"><i>💬</i><h3>카카오 알림톡</h3><p>고객에게 보내는 안내를 알림톡으로 발송합니다.</p></div>
-      <div class="fc reveal"><i>💳</i><h3>카드 정기결제</h3><p>구독형 서비스를 카드 정기결제로 이용합니다.</p></div>
-      <div class="fc reveal"><i>🧾</i><h3>변경 기록</h3><p>누가 언제 무엇을 바꿨는지 기록으로 남깁니다.</p></div>
-    </div>
-    
-    <div class="cta-band reveal"><div><h3>출시 소식이 궁금하신가요?</h3><p>관심 있는 서비스나 필요한 기능을 남겨 주시면 참고하겠습니다.</p></div><a class="btn primary" href="support.html#inquiry">문의 남기기</a></div>
-  </div>
-</section>
-
 <section class="section" id="custom">
   <div class="container">
     <div class="head c reveal"><span class="tg">SaaS · PaaS · CUSTOM</span><h2>SaaS · PaaS 구축 및 맞춤 개발</h2><p class="sub">자체 서비스 운영 경험을 바탕으로 고객사의 플랫폼을 함께 만듭니다.</p></div>
@@ -356,7 +327,121 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
   </div>
 </section>
 '''
-page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS 서비스 모음, SaaS·PaaS 구축 및 맞춤 개발',products)
+page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS·PaaS 구축 및 맞춤 개발',products)
+
+services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
+<section class="section svidx"><div class="container"><div class="head c reveal"><p class="eyebrow">18 SERVICES</p><h2>디앤디컴즈가 운영하는 18개 서비스</h2><p class="sub">소상공인과 소기업의 일을 덜어 주는 서비스를 직접 만들고 운영합니다.</p></div><nav class="svnav"><a href="#franhub"><b>01</b>프랜허브</a><a href="#esim"><b>02</b>이심월드</a><a href="#ledger"><b>03</b>개인사업자 장부</a><a href="#academy"><b>04</b>학원 · 공부방 관리</a><a href="#attend"><b>05</b>근태 · 연차 관리</a><a href="#quotes"><b>06</b>견적 · 청구 관리</a><a href="#studio"><b>07</b>스튜디오 예약 · 회원권</a><a href="#stamp"><b>08</b>소상공인 스탬프 · 쿠폰</a><a href="#as"><b>09</b>AS 접수 · 방문 관리</a><a href="#stock"><b>10</b>재고 · 입출고 관리</a><a href="#crm"><b>11</b>소상공인 고객관리</a><a href="#purchase"><b>12</b>거래처 · 발주 관리</a><a href="#groupware"><b>13</b>소규모 팀 그룹웨어</a><a href="#carlog"><b>14</b>차량 운행일지 · 정비</a><a href="#safety"><b>15</b>시설 · 안전 점검</a><a href="#shift"><b>16</b>교대 근무표 · 알바 스케줄</a><a href="#rental"><b>17</b>임대 · 월세 관리</a><a href="#reviews"><b>18</b>리뷰 수집 관리</a></nav></div></section>
+<section class="svb" id="franhub" style="--h:220">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">01</span><h2>프랜허브 <small>FranHub</small></h2><p class="big">프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼</p><ul class="svf"><li>브랜드 홈페이지와 가맹 문의 접수</li><li>가맹 계약 단계 관리와 만료 알림</li><li>발주·입고, 매출·정산서</li><li>SV 점검과 개선 조치, 감사 로그</li><li>가입 후 30일 체험, 무료 요금제</li></ul><a class="btn primary" href="https://franhub.kr" target="_blank" rel="noopener">franhub.kr 바로가기</a> <a class="btn line" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🏪</i></div>
+  </div>
+</section>
+<section class="svb" id="esim" style="--h:190">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">02</span><h2>이심월드 <small>eSIM World</small></h2><p class="big">전세계 어디서나 끊김없이 쓰는 해외여행 eSIM 서비스</p><ul class="svf"><li>유심 교체 없이 QR 코드로 간편 개통</li><li>다양한 국가·지역 데이터 상품</li><li>네이버 스마트스토어에서 구매</li></ul><a class="btn primary" href="https://esimworld.kr" target="_blank" rel="noopener">esimworld.kr 바로가기</a> <a class="btn line" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🌐</i></div>
+  </div>
+</section>
+<section class="svb" id="ledger" style="--h:150">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">03</span><h2>개인사업자 장부</h2><p class="big">소규모 개인사업자와 소기업을 위한 간편 장부</p><ul class="svf"><li>매출·매입 장부를 쉽게</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>📒</i></div>
+  </div>
+</section>
+<section class="svb" id="academy" style="--h:260">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">04</span><h2>학원 · 공부방 관리</h2><p class="big">공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리</p><ul class="svf"><li>반 편성과 수강생·보호자 관리</li><li>반별 출결 체크</li><li>월 수강료 청구와 납부 기록, 미납 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🎓</i></div>
+  </div>
+</section>
+<section class="svb" id="attend" style="--h:200">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">05</span><h2>근태 · 연차 관리</h2><p class="big">직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서</p><ul class="svf"><li>출퇴근 기록과 수정 이력</li><li>휴가 신청, 승인, 반려, 취소</li><li>사업장이 정한 규칙으로 연차 자동 계산</li><li>월간 근태 요약과 CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>⏱️</i></div>
+  </div>
+</section>
+<section class="svb" id="quotes" style="--h:215">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">06</span><h2>견적 · 청구 관리</h2><p class="big">한국식 양식의 견적서, 거래명세서, 청구서를 만들고 발송부터 수주, 입금까지 관리</p><ul class="svf"><li>부가세 자동 계산, 면세 품목 지원</li><li>견적에서 명세서·청구서로 이어서 작성</li><li>발행 문서 개정본과 변경 이력</li><li>대시보드: 이번 달 견적, 수주율, 미입금</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🧾</i></div>
+  </div>
+</section>
+<section class="svb" id="studio" style="--h:300">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">07</span><h2>스튜디오 예약 · 회원권</h2><p class="big">요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p><ul class="svf"><li>횟수제, 기간제 회원권 발급과 홀딩</li><li>주간 시간표와 정원 관리, 대기 예약</li><li>출석 시 횟수 자동 차감</li><li>만료 임박·잔여 소진 회원 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🧘</i></div>
+  </div>
+</section>
+<section class="svb" id="stamp" style="--h:30">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">08</span><h2>소상공인 스탬프 · 쿠폰</h2><p class="big">포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스</p><ul class="svf"><li>고객이 매장 QR로 적립, 앱 설치 불필요</li><li>목표 스탬프 달성 시 쿠폰 자동 발행</li><li>적립 이력과 고객 목록</li><li>마지막 적립 1년 후 개인정보 자동 삭제</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🎟️</i></div>
+  </div>
+</section>
+<section class="svb" id="as" style="--h:170">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">09</span><h2>AS 접수 · 방문 관리</h2><p class="big">AS 접수와 방문 일정을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🔧</i></div>
+  </div>
+</section>
+<section class="svb" id="stock" style="--h:20">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">10</span><h2>재고 · 입출고 관리</h2><p class="big">소규모 사업장의 재고와 입출고를 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>📦</i></div>
+  </div>
+</section>
+<section class="svb" id="crm" style="--h:240">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">11</span><h2>소상공인 고객관리</h2><p class="big">소상공인의 고객 정보를 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>👥</i></div>
+  </div>
+</section>
+<section class="svb" id="purchase" style="--h:45">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">12</span><h2>거래처 · 발주 관리</h2><p class="big">거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스</p><ul class="svf"><li>거래처 관리</li><li>발주 작성과 확정</li><li>전체·부분 입고 기록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🛒</i></div>
+  </div>
+</section>
+<section class="svb" id="groupware" style="--h:280">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">13</span><h2>소규모 팀 그룹웨어</h2><p class="big">소규모 팀을 위한 가벼운 그룹웨어</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>💼</i></div>
+  </div>
+</section>
+<section class="svb" id="carlog" style="--h:210">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">14</span><h2>차량 운행일지 · 정비</h2><p class="big">국세청 양식에 맞춘 차량 운행일지와 정비 기록 관리</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🚗</i></div>
+  </div>
+</section>
+<section class="svb" id="safety" style="--h:135">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">15</span><h2>시설 · 안전 점검</h2><p class="big">시설과 안전 점검을 체크리스트로 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>✅</i></div>
+  </div>
+</section>
+<section class="svb" id="shift" style="--h:320">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">16</span><h2>교대 근무표 · 알바 스케줄</h2><p class="big">교대 근무표와 아르바이트 스케줄을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🗓️</i></div>
+  </div>
+</section>
+<section class="svb" id="rental" style="--h:10">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">17</span><h2>임대 · 월세 관리</h2><p class="big">임대 물건과 월세 수납을 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🏠</i></div>
+  </div>
+</section>
+<section class="svb" id="reviews" style="--h:55">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">18</span><h2>리뷰 수집 관리</h2><p class="big">고객 리뷰를 모아서 관리하는 서비스</p><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>⭐</i></div>
+  </div>
+</section>
+<section class="section"><div class="container"><div class="cta-band reveal"><div><h3>필요한 서비스를 찾고 계신가요?</h3><p>도입 상담과 견적을 남겨 주세요. 담당자가 확인 후 연락드립니다.</p></div><a class="btn primary" href="support.html#inquiry">견적 및 상담요청</a></div></div></section>
+'''
+page('services.html','서비스 | 디앤디컴즈','디앤디컴즈가 운영하는 18개 서비스: 프랜허브, 이심월드, 근태·연차, 견적·청구, 스튜디오 예약, 스탬프·쿠폰 등 소상공인과 소기업을 위한 서비스.',services)
 
 # ---------- ABOUT ----------
 about=sub('ABOUT US','회사소개','회사소개')+f'''
@@ -409,7 +494,7 @@ support=sub('SUPPORT','고객지원','고객지원')+f'''
 page('support.html','고객지원 | 디앤디컴즈','디앤디컴즈 공지사항과 견적·도입 상담 문의. 프랜허브, 이심월드, SaaS·PaaS 및 맞춤 소프트웨어 개발 상담을 평일 09:00–18:00에 받습니다.',support)
 import datetime
 today=datetime.date.today().isoformat()
-pages=[('/',1.0,'weekly'),('/products.html',0.9,'monthly'),('/about.html',0.7,'monthly'),('/support.html',0.7,'weekly')]
+pages=[('/',1.0,'weekly'),('/services.html',0.9,'weekly'),('/products.html',0.9,'monthly'),('/about.html',0.7,'monthly'),('/support.html',0.7,'weekly')]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u,pr,c in pages)+'</urlset>\n'
 open(os.path.join(OUT,'sitemap.xml'),'w').write(sm)
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nDisallow: /send_mail.php\nDisallow: /deploy/\n\nSitemap: {SITE}/sitemap.xml\n')
