@@ -266,6 +266,7 @@ home=f'''
   <h1 class="sr">디앤디컴즈 D&amp;D COMMS – 프랜허브, 이심월드, SaaS·PaaS 서비스 기업</h1>
   <div class="slides">{HERO_SLIDES}</div>
   <button class="arr prev" aria-label="이전">‹</button><button class="arr next" aria-label="다음">›</button>
+  <div class="hcount" aria-hidden="true">01 / 18</div>
   <div class="dots">{HERO_DOTS}</div>
 </section>
 

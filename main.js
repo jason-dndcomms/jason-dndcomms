@@ -18,7 +18,7 @@ const hero = document.getElementById('hero');
 if (hero) {
   const slides = [...hero.querySelectorAll('.slide')], dots = [...hero.querySelectorAll('.dots i')];
   let cur = 0, timer;
-  const go = n => {
+  let go = n => {
     cur = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('on', i === cur));
     dots.forEach((d, i) => d.classList.toggle('on', i === cur));
@@ -27,6 +27,18 @@ if (hero) {
   hero.querySelector('.prev').onclick = () => { go(cur - 1); auto(); };
   hero.querySelector('.next').onclick = () => { go(cur + 1); auto(); };
   dots.forEach((d, i) => d.onclick = () => { go(i); auto(); });
+  // 모바일: 좌우 스와이프(세로 스크롤은 그대로 둠)
+  let sx = 0, sy = 0, moved = false;
+  hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; clearInterval(timer); }, { passive: true });
+  hero.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientX - sx) > 12) moved = true; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1));
+    auto();
+  }, { passive: true });
+  // 현재 위치 표시(01 / 18)
+  const cnt = hero.querySelector('.hcount');
+  if (cnt) { const upd = () => cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + slides.length; const g0 = go; go = n => { g0(n); upd(); }; upd(); }
   auto();
 }
 
