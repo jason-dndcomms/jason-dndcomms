@@ -223,12 +223,19 @@ CLIENT_SECTION=f'''<section class="section" id="clients">
   </div>
 </section>'''
 
+HOME_SV=[('franhub', '프랜허브', '🍽️', 220), ('esim', '이심월드', '🌐', 190), ('ledger', '개인사업자 장부', '📒', 150), ('academy', '학원 · 공부방 관리', '🎓', 260), ('attend', '근태 · 연차 관리', '⏱️', 200), ('quotes', '견적 · 청구 관리', '🧾', 215), ('studio', '스튜디오 예약 · 회원권', '🧘', 300), ('stamp', '소상공인 스탬프 · 쿠폰', '🎟️', 30), ('as', 'AS 접수 · 방문 관리', '🔧', 170), ('stock', '재고 · 입출고 관리', '📦', 20), ('crm', '소상공인 고객관리', '👥', 240), ('purchase', '거래처 · 발주 관리', '🛒', 45), ('groupware', '소규모 팀 그룹웨어', '💼', 280), ('carlog', '차량 운행일지 · 정비', '🚗', 210), ('safety', '시설 · 안전 점검', '✅', 135), ('shift', '교대 근무표 · 알바 스케줄', '🗓️', 320), ('rental', '임대 · 월세 관리', '🏠', 10), ('reviews', '리뷰 수집 관리', '⭐', 55)]
+HOME_TILES=''.join(f'<i style="--h:{h}">{ic}</i>' for k,t,ic,h in HOME_SV)
+HOME_BANNER=''.join(f'<a class="hb reveal" href="services.html#{k}" style="--h:{h}"><span>{ic}</span><b>{t}</b></a>' for k,t,ic,h in HOME_SV)
 # ---------- HOME ----------
 home=f'''
 <section class="hero" id="hero">
   <h1 class="sr">디앤디컴즈 D&amp;D COMMS – 프랜허브, 이심월드, SaaS·PaaS 서비스 기업</h1>
   <div class="slides">
-    <div class="slide on s1"><div class="container sl">
+    <div class="slide on s0"><div class="container sl">
+      <div class="txt"><p class="eyebrow">D&amp;D COMMS · 18 SERVICES</p><h2>소상공인의 일,<br><em>18개 서비스로.</em></h2><p>프랜차이즈 운영부터 근태, 예약, 견적, 재고까지<br>디앤디컴즈가 직접 만들고 운영하는 서비스</p><a class="btn primary" href="services.html">전체 서비스 보기</a></div>
+      <div class="vis"><div class="mosaic">{HOME_TILES}</div></div>
+    </div></div>
+    <div class="slide s1"><div class="container sl">
       <div class="txt"><p class="eyebrow">FRANCHISE PLATFORM · SaaS / PaaS</p><h2>프랜차이즈 운영,<br><em>이제 한 번에.</em></h2><p>홈페이지, 가맹 계약, 발주, 정산, SV 점검까지<br>하나의 계정으로 관리하는 구독형 올인원 플랫폼 <b>프랜허브</b></p><a class="btn primary" href="products.html#franhub">자세히 보기</a></div>
       <div class="vis"><div class="mock"><div class="mh"><i></i><i></i><i></i><span>FranHub</span></div><div class="kpi"><div><small>이번 달 발주</small><b>128건</b></div><div><small>정산 대기</small><b>7곳</b></div><div><small>개선 조치</small><b>3건</b></div></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:95%"></i></div><p class="cap">화면 예시이며 가상의 데이터입니다.</p></div></div>
     </div></div>
@@ -242,7 +249,7 @@ home=f'''
     </div></div>
   </div>
   <button class="arr prev" aria-label="이전">‹</button><button class="arr next" aria-label="다음">›</button>
-  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
 <section class="section">
@@ -254,6 +261,14 @@ home=f'''
       <a class="scard reveal" href="services.html"><span class="tg">18 SERVICES</span><h3>디앤디컴즈 서비스</h3><p>프랜차이즈부터 근태, 예약, 견적까지 소상공인과 소기업을 위한 18개 서비스</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#custom"><span class="tg">CUSTOM</span><h3>맞춤 개발 · 운영</h3><p>웹·앱·시스템 개발과 클라우드 운영</p><b>VIEW MORE →</b></a>
     </div>
+  </div>
+</section>
+
+<section class="section hsv">
+  <div class="container">
+    <div class="head c reveal"><p class="eyebrow">18 SERVICES</p><h2>디앤디컴즈가 운영하는 18개 서비스</h2><p class="sub">필요한 서비스를 골라 보세요.</p></div>
+    <div class="hbg">{HOME_BANNER}</div>
+    <div class="hsvcta reveal"><a class="btn primary" href="services.html">전체 서비스 자세히 보기</a></div>
   </div>
 </section>
 
