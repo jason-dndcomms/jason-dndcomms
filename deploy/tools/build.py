@@ -328,7 +328,7 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
       <div class="fc reveal"><span class="tg">준비 중</span><h3>학원 · 공부방 관리</h3><p>반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리</p></div>
       <div class="fc reveal"><span class="tg">준비 중</span><h3>근태 · 연차 관리</h3><p>출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산</p></div>
       <div class="fc reveal"><span class="tg">준비 중</span><h3>개인사업자 장부</h3><p>매출·매입 장부를 쉽게</p></div>
-      <div class="fc reveal"><span class="tg">준비 중</span><h3>견적 · 청구 관리</h3><p>견적서, 거래명세서, 청구서 발행</p></div>
+      <div class="fc reveal"><span class="tg">준비 중</span><h3>견적 · 청구 관리</h3><p>한국식 양식의 견적서·거래명세서·청구서를 만들고, 발송부터 수주·입금까지 관리</p></div>
       <div class="fc reveal"><span class="tg">준비 중</span><h3>스튜디오 예약 · 회원권</h3><p>요가·필라테스·PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p></div>
     </div>
     <p class="note">※ 위 서비스는 모두 준비 중이며, 서비스 이름과 기능, 요금, 출시 일정은 확정되는 대로 안내합니다.</p>
