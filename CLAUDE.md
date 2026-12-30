@@ -27,6 +27,9 @@
 - 서버의 `/project`에는 다른 사이트가 70개 이상 있다. 다른 사이트의 가상호스트는 건드리지 않는다.
 - 사용자 이메일 등 개인정보를 외부 서비스에 보내지 않는다.
 
-## Git
-- `main`에 직접 푸시하지 않는다. 작업 브랜치에 푸시하고 PR을 만든다. 병합은 사용자가 한다.
-- 병합 뒤에는 `main`과 라이브 사이트(https://www.dndcomms.co.kr)를 확인해서 알린다.
+## Git·배포 (병합 없이 서버가 pull)
+- PR과 병합 단계를 거치지 않는다. 작업이 끝나면 `main`에 직접 푸시하고, 서버가 `deploy.sh`로 `git pull` 해서 가져간다.
+- 푸시 전에 반드시 `git pull --rebase origin main`으로 최신 `main`을 받고, 빌드(`python3 deploy/tools/build.py`)와 화면(데스크톱·모바일) 또는 테스트를 확인한다. 라이브에 바로 반영되므로 깨진 상태로 올리지 않는다.
+- 자기 작업 범위의 파일만 바꾼다. 다른 세션이 만든 파일은 건드리지 않는다.
+- 푸시 뒤에는 사용자에게 서버에서 실행할 명령(`sudo bash /project/www.dndcomms.co.kr/deploy/deploy.sh`)을 알리고, 실행했다고 하면 라이브 사이트(https://www.dndcomms.co.kr)를 확인해서 알린다.
+- 강제 푸시(`--force`)와 기록 다시쓰기는 하지 않는다.
