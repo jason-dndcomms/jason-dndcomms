@@ -36,7 +36,7 @@ if (hero) {
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1));
     auto();
   }, { passive: true });
-  // 현재 위치 표시(01 / 18)
+  // 현재 위치 표시(01 / 총 개수)
   const cnt = hero.querySelector('.hcount');
   if (cnt) { const upd = () => cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + slides.length; const g0 = go; go = n => { g0(n); upd(); }; upd(); }
   auto();
