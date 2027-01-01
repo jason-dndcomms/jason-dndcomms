@@ -468,6 +468,18 @@ services=re.sub(r'<nav class="svnav">.*?</nav>',lambda m:finder(),services,flags
 services=re.sub(r'<div class="svv reveal" aria-hidden="true"><i>.*?</i></div>',lambda m:m.group(0),services)
 for _k,_h,_t,_d,_f,_ic in HERO_SV:
     services=re.sub(r'(<section class="svb" id="%s".*?<div class="svv reveal" aria-hidden="true">)<i>.*?</i>'%_k,lambda m,_k=_k:m.group(1)+'<div class="mas">'+MAS[_k]+'</div>',services,count=1,flags=re.S)
+# 서비스별 바로가기·소개서: 확정·공개 승인된 것만 올린다.
+# - 도메인: 대표가 구입을 알리고 공개를 허락한 서비스만 DOMAINS에 넣는다(예: {'stamp':'https://…'}).
+# - 소개서: docs/services/<서비스키>.pdf 가 있으면 자동으로 "소개서 PDF" 버튼이 나온다.
+DOMAINS={}
+def _links(html):
+    def f(m):
+        k=m.group(1); sec=m.group(0); extra=''
+        if k in DOMAINS: extra+=f'<a class="btn line" href="{DOMAINS[k]}" target="_blank" rel="noopener">서비스 바로가기</a>'
+        if os.path.exists(os.path.join(OUT,'docs','services',k+'.pdf')): extra+=f'<a class="btn line" href="docs/services/{k}.pdf" target="_blank" rel="noopener">소개서 PDF</a>'
+        return sec.replace('도입 문의</a>','도입 문의</a>'+extra,1) if extra else sec
+    return re.sub(r'<section class="svb" id="(\w+)".*?</section>',f,html,flags=re.S)
+services=_links(services)
 page('services.html','서비스 | 디앤디컴즈','디앤디컴즈가 운영하는 16개 서비스: 프랜허브, 이심월드, 장부메이트, 단골콕, 근태메이트, 핏리마인드 등 소상공인과 소기업을 위한 서비스.',services)
 
 # ---------- ABOUT ----------
