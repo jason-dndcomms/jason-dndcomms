@@ -67,7 +67,7 @@ def page(fname,title,desc,body,cls=''):
   <div class="container nav">
     <a href="index.html" class="logo"><img src="logo.svg" alt="D&amp;D Comms" height="48"></a>
     <nav id="menu">
-      <div class="dd"><a href="services.html" class="top">서비스</a><div class="sub">{nav("services.html#franhub","프랜허브")}{nav("services.html#esim","이심월드")}{nav("services.html","전체 서비스 17개")}</div></div>
+      <div class="dd"><a href="services.html" class="top">서비스</a><div class="sub">{nav("services.html#franhub","프랜허브")}{nav("services.html#esim","이심월드")}{nav("services.html","전체 서비스 16개")}</div></div>
       <div class="dd"><a href="products.html" class="top">사업분야</a><div class="sub">{nav('products.html#franhub','프랜허브 FranHub')}{nav('products.html#esim','이심월드 eSIM')}{nav('products.html#custom','SaaS·PaaS 구축')}</div></div>
       <div class="dd"><a href="support.html" class="top">고객지원</a><div class="sub">{nav('support.html#notice','공지사항')}{nav('support.html#inquiry','견적 및 상담요청')}</div></div>
       <div class="dd"><a href="about.html" class="top">회사소개</a><div class="sub">{nav('about.html#intro','회사소개')}{nav('about.html#history','회사연혁')}{nav('about.html#clients','고객사')}{nav('about.html#careers','인재채용')}{nav('about.html#location','찾아오시는 길')}</div></div>
@@ -227,8 +227,8 @@ CLIENT_SECTION=f'''<section class="section" id="clients">
   </div>
 </section>'''
 
-HOME_SV=[('franhub', '프랜허브', '🍽️', 220), ('esim', '이심월드', '🌐', 190), ('ledger', '장부메이트', '📒', 150), ('academy', '학원 · 공부방 관리', '🎓', 260), ('attend', '근태 · 연차 관리', '⏱️', 200), ('studio', '스튜디오 예약 · 회원권', '🧘', 300), ('stamp', '단골콕', '🎟️', 30), ('as', 'AS 접수 · 방문 관리', '🔧', 170), ('stock', '재고메이트', '📦', 20), ('crm', '소상공인 고객관리', '👥', 240), ('purchase', '거래처 · 발주 관리', '🛒', 45), ('groupware', '소규모 팀 그룹웨어', '💼', 280), ('carlog', '차량 운행일지 · 정비', '🚗', 210), ('safety', '시설 · 안전 점검', '✅', 135), ('shift', '교대 근무표 · 알바 스케줄', '🗓️', 320), ('rental', '임대 · 월세 관리', '🏠', 10), ('reviews', '리뷰 수집 관리', '⭐', 55)]
-HERO_SV=[('franhub', 220, '프랜허브', '프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼', ['브랜드 홈페이지와 가맹 문의 접수', '가맹 계약 단계 관리와 만료 알림', '발주·입고, 매출·정산서', 'SV 점검과 개선 조치, 감사 로그', '가입 후 30일 체험, 무료 요금제'], '🍽️'), ('esim', 190, '이심월드', '전세계 어디서나 끊김없이 쓰는 해외여행 eSIM 서비스', ['유심 교체 없이 QR 코드로 간편 개통', '다양한 국가·지역 데이터 상품', '네이버 스마트스토어에서 구매'], '🌐'), ('ledger', 150, '장부메이트', '소규모 개인사업자와 소기업을 위한 간편 장부', ['매출·매입 장부를 쉽게', '견적서·거래명세서·청구서 작성과 발행'], '📒'), ('academy', 260, '학원 · 공부방 관리', '공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리', ['반 편성과 수강생·보호자 관리', '반별 출결 체크', '월 수강료 청구와 납부 기록, 미납 목록'], '🎓'), ('attend', 200, '근태 · 연차 관리', '직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서', ['출퇴근 기록과 수정 이력', '휴가 신청, 승인, 반려, 취소', '사업장이 정한 규칙으로 연차 자동 계산', '월간 근태 요약과 CSV 내려받기'], '⏱️'), ('studio', 300, '스튜디오 예약 · 회원권', '요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리', ['횟수제, 기간제 회원권 발급과 홀딩', '주간 시간표와 정원 관리, 대기 예약', '출석 시 횟수 자동 차감', '만료 임박·잔여 소진 회원 목록'], '🧘'), ('stamp', 30, '단골콕', '포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스', ['고객이 매장 QR로 적립, 앱 설치 불필요', '목표 스탬프 달성 시 쿠폰 자동 발행', '적립 이력과 고객 목록', '마지막 적립 1년 후 개인정보 자동 삭제'], '🎟️'), ('as', 170, 'AS 접수 · 방문 관리', '설치·수리·렌탈 업체가 AS 접수부터 방문 일정, 처리 결과까지 한 곳에서 관리하는 서비스', ['AS 접수 등록과 상태 관리(접수, 방문 예정, 처리 중, 완료, 취소)', '방문 일정 등록과 변경, 같은 기사의 시간 겹침 경고', '"내 일정만" 보기와 방문 시작·완료 처리', '작업 전·후 현장 사진 첨부', '대표, 관리자, 일반 직원 권한 구분'], '🔧'), ('stock', 20, '재고메이트', '품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스', ['품목 등록과 입고·출고·실사 조정 기록', '재고 부족 품목 목록, 재고보다 많은 출고 방지', '엑셀·CSV 품목 일괄 등록과 업로드 양식', '휴대폰에서 쓰는 사장님용 관리 화면'], '📦'), ('crm', 240, '소상공인 고객관리', '미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스', ['고객 등록·조회·수정, 이름·전화번호 검색', '방문 기록과 방문 횟수, 누적 금액 계산', '다가오는 고객 생일 조회', '오래 안 온 단골을 찾는 휴면 고객 점검'], '👥'), ('purchase', 45, '거래처 · 발주 관리', '거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스', ['거래처 등록과 관리', '발주 작성과 확정', '전체·부분 입고 기록'], '🛒'), ('groupware', 280, '소규모 팀 그룹웨어', '공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어', ['공지 작성, 상단 고정, 읽음 확인', '회의실 등 공용자원 예약(시간 겹침 방지)', '비품 대여·반납 이력 관리', '팀원 계정 추가와 사용 중지'], '💼'), ('carlog', 210, '차량 운행일지 · 정비', '업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스', ['차량 등록과 운행 기록 입력', '정비 기록과 교체 예정 목록', '연간 집계와 업무사용비율', 'CSV 내려받기'], '🚗'), ('safety', 135, '시설 · 안전 점검', '소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스', ['항목별 사진 필수 지정이 가능한 점검표', '양호·지적·해당없음 체크와 사진 첨부', '지적 사항 조치 기록과 미조치 목록', '점검 이력과 대시보드'], '✅'), ('shift', 320, '교대 근무표 · 알바 스케줄', '알바·교대 근무자의 근무표를 짜서 확정하는 서비스', ['근무자와 근무 유형(오픈, 마감, 야간) 등록', '날짜별 근무 배정과 기간 조회', '같은 사람의 근무 시간 겹침 방지', '관리자 권한 구분'], '🗓️'), ('rental', 10, '임대 · 월세 관리', '월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스', ['건물·호실·계약 관리', '월 청구서 자동 생성(월세와 고정 관리비)', '입금 기록과 취소(일부 입금 포함)', '연체 처리'], '🏠'), ('reviews', 55, '리뷰 수집 관리', '손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스', ['매장 QR과 후기 링크', '손님의 로그인 없는 후기 작성(별점과 의견)', '후기 목록, 답글, 숨김', '현황 확인'], '⭐')]
+HOME_SV=[('franhub', '프랜허브', '🍽️', 220), ('esim', '이심월드', '🌐', 190), ('ledger', '장부메이트', '📒', 150), ('stamp', '단골콕', '🎟️', 30), ('reviews', '리뷰지기', '⭐', 55), ('rental', '월세노트', '🏠', 10), ('crm', '단골메이트', '👥', 240), ('attend', '근태메이트', '⏱️', 200), ('safety', '오늘안전점검', '✅', 135), ('studio', '핏리마인드', '🧘', 300), ('stock', '재고메이트', '📦', 20), ('groupware', '티니그룹웨어', '💼', 280), ('carlog', '비즈카로그', '🚗', 210), ('academy', '클래스리마인드', '🎓', 260), ('shift', '근무짜기', '🗓️', 320), ('purchase', '발주메이트', '🛒', 45)]
+HERO_SV=[('franhub', 220, '프랜허브', '프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼', ['브랜드 홈페이지와 가맹 문의 접수', '가맹 계약 단계 관리와 만료 알림', '발주·입고, 매출·정산서', 'SV 점검과 개선 조치, 감사 로그', '가입 후 30일 체험, 무료 요금제'], '🍽️'), ('esim', 190, '이심월드', '전세계 어디서나 끊김없이 쓰는 해외여행 eSIM 서비스', ['유심 교체 없이 QR 코드로 간편 개통', '다양한 국가·지역 데이터 상품', '네이버 스마트스토어에서 구매'], '🌐'), ('ledger', 150, '장부메이트', '소규모 개인사업자와 소기업을 위한 간편 장부', ['매출·매입 장부를 쉽게', '견적서·거래명세서·청구서 작성과 발행'], '📒'), ('stamp', 30, '단골콕', '포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스', ['고객이 매장 QR로 적립, 앱 설치 불필요', '목표 스탬프 달성 시 쿠폰 자동 발행', '적립 이력과 고객 목록', '마지막 적립 1년 후 개인정보 자동 삭제'], '🎟️'), ('reviews', 55, '리뷰지기', '손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스', ['매장 QR과 후기 링크', '손님의 로그인 없는 후기 작성(별점과 의견)', '후기 목록, 답글, 숨김', '현황 확인'], '⭐'), ('rental', 10, '월세노트', '월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스', ['건물·호실·계약 관리', '월 청구서 자동 생성(월세와 고정 관리비)', '입금 기록과 취소(일부 입금 포함)', '연체 처리'], '🏠'), ('crm', 240, '단골메이트', '미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스', ['고객 등록·조회·수정, 이름·전화번호 검색', '방문 기록과 방문 횟수, 누적 금액 계산', '다가오는 고객 생일 조회', '오래 안 온 단골을 찾는 휴면 고객 점검'], '👥'), ('attend', 200, '근태메이트', '직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서', ['출퇴근 기록과 수정 이력', '휴가 신청, 승인, 반려, 취소', '사업장이 정한 규칙으로 연차 자동 계산', '월간 근태 요약과 CSV 내려받기'], '⏱️'), ('safety', 135, '오늘안전점검', '소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스', ['항목별 사진 필수 지정이 가능한 점검표', '양호·지적·해당없음 체크와 사진 첨부', '지적 사항 조치 기록과 미조치 목록', '점검 이력과 대시보드'], '✅'), ('studio', 300, '핏리마인드', '요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리', ['횟수제, 기간제 회원권 발급과 홀딩', '주간 시간표와 정원 관리, 대기 예약', '출석 시 횟수 자동 차감', '만료 임박·잔여 소진 회원 목록'], '🧘'), ('stock', 20, '재고메이트', '품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스', ['품목 등록과 입고·출고·실사 조정 기록', '재고 부족 품목 목록, 재고보다 많은 출고 방지', '엑셀·CSV 품목 일괄 등록과 업로드 양식', '휴대폰에서 쓰는 사장님용 관리 화면'], '📦'), ('groupware', 280, '티니그룹웨어', '공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어', ['공지 작성, 상단 고정, 읽음 확인', '회의실 등 공용자원 예약(시간 겹침 방지)', '비품 대여·반납 이력 관리', '팀원 계정 추가와 사용 중지'], '💼'), ('carlog', 210, '비즈카로그', '업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스', ['차량 등록과 운행 기록 입력', '정비 기록과 교체 예정 목록', '연간 집계와 업무사용비율', 'CSV 내려받기'], '🚗'), ('academy', 260, '클래스리마인드', '공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리', ['반 편성과 수강생·보호자 관리', '반별 출결 체크', '월 수강료 청구와 납부 기록, 미납 목록'], '🎓'), ('shift', 320, '근무짜기', '알바·교대 근무자의 근무표를 짜서 확정하는 서비스', ['근무자와 근무 유형(오픈, 마감, 야간) 등록', '날짜별 근무 배정과 기간 조회', '같은 사람의 근무 시간 겹침 방지', '관리자 권한 구분'], '🗓️'), ('purchase', 45, '발주메이트', '거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스', ['거래처 등록과 관리', '발주 작성과 확정', '전체·부분 입고 기록'], '🛒')]
 FINDER_HOME_PLACEHOLDER=0
 HOME_BANNER=''.join(f'<a class="hb reveal" href="services.html#{k}" style="--h:{h}"><span>{ic}</span><b>{t}</b></a>' for k,t,ic,h in HOME_SV)
 FRAN_VIS='<div class="vis"><div class="mock"><div class="mh"><i></i><i></i><i></i><span>FranHub</span></div><div class="kpi"><div><small>이번 달 발주</small><b>128건</b></div><div><small>정산 대기</small><b>7곳</b></div><div><small>개선 조치</small><b>3건</b></div></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:95%"></i></div><p class="cap">화면 예시이며 가상의 데이터입니다.</p></div></div>'
@@ -244,8 +244,8 @@ def hero_slide(n,k,h,t,d,feats,ic):
 HERO_DOTS='<i class="on"></i>'+'<i></i>'*(len(HERO_SV)-1)
 
 NEEDS=['고객·예약','직원·근태','돈·청구','재고·거래처','점검·운영','후기·단골']
-BIZ=['매장·카페·식당','미용·스튜디오','학원','프랜차이즈','사무실','임대','설치·수리','차량·여행']
-TAGS={'franhub':(['점검·운영','재고·거래처','돈·청구'],['프랜차이즈','매장·카페·식당']),'esim':([],['차량·여행']),'ledger':(['돈·청구'],['*']),'academy':(['고객·예약','돈·청구'],['학원']),'attend':(['직원·근태'],['*']),'studio':(['고객·예약'],['미용·스튜디오']),'stamp':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'as':(['고객·예약','점검·운영'],['설치·수리']),'stock':(['재고·거래처'],['매장·카페·식당','사무실']),'crm':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'purchase':(['재고·거래처'],['매장·카페·식당','사무실']),'groupware':(['직원·근태','점검·운영'],['사무실']),'carlog':(['돈·청구','점검·운영'],['차량·여행','사무실']),'safety':(['점검·운영'],['프랜차이즈','사무실','임대']),'shift':(['직원·근태'],['매장·카페·식당']),'rental':(['돈·청구'],['임대']),'reviews':(['후기·단골','고객·예약'],['매장·카페·식당','미용·스튜디오','학원'])}
+BIZ=['매장·카페·식당','미용·스튜디오','학원','프랜차이즈','사무실','임대','차량·여행']
+TAGS={'franhub':(['점검·운영','재고·거래처','돈·청구'],['프랜차이즈','매장·카페·식당']),'esim':([],['차량·여행']),'ledger':(['돈·청구'],['*']),'academy':(['고객·예약','돈·청구'],['학원']),'attend':(['직원·근태'],['*']),'studio':(['고객·예약'],['미용·스튜디오']),'stamp':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'stock':(['재고·거래처'],['매장·카페·식당','사무실']),'crm':(['고객·예약','후기·단골'],['매장·카페·식당','미용·스튜디오']),'purchase':(['재고·거래처'],['매장·카페·식당','사무실']),'groupware':(['직원·근태','점검·운영'],['사무실']),'carlog':(['돈·청구','점검·운영'],['차량·여행','사무실']),'safety':(['점검·운영'],['프랜차이즈','사무실','임대']),'shift':(['직원·근태'],['매장·카페·식당']),'rental':(['돈·청구'],['임대']),'reviews':(['후기·단골','고객·예약'],['매장·카페·식당','미용·스튜디오','학원'])}
 _H={k:h for k,h,t,d,f,ic in HERO_SV}
 class _M(dict):
     def __getitem__(self,k): return mascot(k,_H[k])
@@ -278,7 +278,7 @@ home=f'''
     <div class="sol">
       <a class="scard reveal" href="products.html#franhub"><span class="tg">SaaS · PaaS</span><h3>프랜허브</h3><p>프랜차이즈 본사·가맹점 통합 운영 플랫폼</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#esim"><span class="tg">GLOBAL eSIM</span><h3>이심월드</h3><p>전 세계 어디서나 끊김없이 쓰는 글로벌 데이터 eSIM 서비스</p><b>VIEW MORE →</b></a>
-      <a class="scard reveal" href="services.html"><span class="tg">{len(HERO_SV)} SERVICES</span><h3>디앤디컴즈 서비스</h3><p>프랜차이즈부터 근태, 예약, 장부까지 소상공인과 소기업을 위한 17개 서비스</p><b>VIEW MORE →</b></a>
+      <a class="scard reveal" href="services.html"><span class="tg">{len(HERO_SV)} SERVICES</span><h3>디앤디컴즈 서비스</h3><p>프랜차이즈부터 근태, 예약, 장부까지 소상공인과 소기업을 위한 16개 서비스</p><b>VIEW MORE →</b></a>
       <a class="scard reveal" href="products.html#custom"><span class="tg">CUSTOM</span><h3>맞춤 개발 · 운영</h3><p>웹·앱·시스템 개발과 클라우드 운영</p><b>VIEW MORE →</b></a>
     </div>
   </div>
@@ -365,7 +365,7 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
 page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS·PaaS 구축 및 맞춤 개발',products)
 
 services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
-<section class="section svidx"><div class="container"><div class="head c reveal"><p class="eyebrow">17 SERVICES</p><h2>디앤디컴즈가 운영하는 17개 서비스</h2><p class="sub">소상공인과 소기업의 일을 덜어 주는 서비스를 직접 만들고 운영합니다.</p></div><nav class="svnav"><a href="#franhub"><b>01</b>프랜허브</a><a href="#esim"><b>02</b>이심월드</a><a href="#ledger"><b>03</b>장부메이트</a><a href="#academy"><b>04</b>학원 · 공부방 관리</a><a href="#attend"><b>05</b>근태 · 연차 관리</a><a href="#studio"><b>07</b>스튜디오 예약 · 회원권</a><a href="#stamp"><b>08</b>단골콕</a><a href="#as"><b>09</b>AS 접수 · 방문 관리</a><a href="#stock"><b>10</b>재고메이트</a><a href="#crm"><b>11</b>소상공인 고객관리</a><a href="#purchase"><b>12</b>거래처 · 발주 관리</a><a href="#groupware"><b>13</b>소규모 팀 그룹웨어</a><a href="#carlog"><b>14</b>차량 운행일지 · 정비</a><a href="#safety"><b>15</b>시설 · 안전 점검</a><a href="#shift"><b>16</b>교대 근무표 · 알바 스케줄</a><a href="#rental"><b>17</b>임대 · 월세 관리</a><a href="#reviews"><b>18</b>리뷰 수집 관리</a></nav></div></section>
+<section class="section svidx"><div class="container"><div class="head c reveal"><p class="eyebrow">16 SERVICES</p><h2>디앤디컴즈가 운영하는 16개 서비스</h2><p class="sub">소상공인과 소기업의 일을 덜어 주는 서비스를 직접 만들고 운영합니다. 서비스마다 독립된 이름으로 나뉘어 있고, 홈 화면에 추가해 앱처럼 쓰는 웹서비스입니다.</p></div><nav class="svnav"><a href="#franhub"><b>01</b>프랜허브</a><a href="#esim"><b>02</b>이심월드</a><a href="#ledger"><b>03</b>장부메이트</a><a href="#academy"><b>04</b>학원 · 공부방 관리</a><a href="#attend"><b>05</b>근태 · 연차 관리</a><a href="#studio"><b>07</b>스튜디오 예약 · 회원권</a><a href="#stamp"><b>08</b>단골콕</a><a href="#as"><b>09</b>AS 접수 · 방문 관리</a><a href="#stock"><b>10</b>재고메이트</a><a href="#crm"><b>11</b>소상공인 고객관리</a><a href="#purchase"><b>12</b>거래처 · 발주 관리</a><a href="#groupware"><b>13</b>소규모 팀 그룹웨어</a><a href="#carlog"><b>14</b>차량 운행일지 · 정비</a><a href="#safety"><b>15</b>시설 · 안전 점검</a><a href="#shift"><b>16</b>교대 근무표 · 알바 스케줄</a><a href="#rental"><b>17</b>임대 · 월세 관리</a><a href="#reviews"><b>18</b>리뷰 수집 관리</a></nav></div></section>
 <section class="svb" id="franhub" style="--h:220">
   <div class="container svbi">
     <div class="svt reveal"><span class="svn">01</span><h2>프랜허브 <small>FranHub</small></h2><p class="big">프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼</p><ul class="svf"><li>브랜드 홈페이지와 가맹 문의 접수</li><li>가맹 계약 단계 관리와 만료 알림</li><li>발주·입고, 매출·정산서</li><li>SV 점검과 개선 조치, 감사 로그</li><li>가입 후 30일 체험, 무료 요금제</li></ul><a class="btn primary" href="https://franhub.kr" target="_blank" rel="noopener">franhub.kr 바로가기</a> <a class="btn line" href="support.html#inquiry">도입 문의</a></div>
@@ -384,88 +384,82 @@ services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
     <div class="svv reveal" aria-hidden="true"><i>📒</i></div>
   </div>
 </section>
-<section class="svb" id="academy" style="--h:260">
-  <div class="container svbi">
-    <div class="svt reveal"><span class="svn">04</span><h2>학원 · 공부방 관리</h2><p class="big">공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리</p><ul class="svf"><li>반 편성과 수강생·보호자 관리</li><li>반별 출결 체크</li><li>월 수강료 청구와 납부 기록, 미납 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>🎓</i></div>
-  </div>
-</section>
-<section class="svb" id="attend" style="--h:200">
-  <div class="container svbi">
-    <div class="svt reveal"><span class="svn">05</span><h2>근태 · 연차 관리</h2><p class="big">직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서</p><ul class="svf"><li>출퇴근 기록과 수정 이력</li><li>휴가 신청, 승인, 반려, 취소</li><li>사업장이 정한 규칙으로 연차 자동 계산</li><li>월간 근태 요약과 CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>⏱️</i></div>
-  </div>
-</section>
-<section class="svb" id="studio" style="--h:300">
-  <div class="container svbi">
-    <div class="svt reveal"><span class="svn">06</span><h2>스튜디오 예약 · 회원권</h2><p class="big">요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p><ul class="svf"><li>횟수제, 기간제 회원권 발급과 홀딩</li><li>주간 시간표와 정원 관리, 대기 예약</li><li>출석 시 횟수 자동 차감</li><li>만료 임박·잔여 소진 회원 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>🧘</i></div>
-  </div>
-</section>
 <section class="svb" id="stamp" style="--h:30">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">07</span><h2>단골콕</h2><p class="big">포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스</p><ul class="svf"><li>고객이 매장 QR로 적립, 앱 설치 불필요</li><li>목표 스탬프 달성 시 쿠폰 자동 발행</li><li>적립 이력과 고객 목록</li><li>마지막 적립 1년 후 개인정보 자동 삭제</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">04</span><h2>단골콕</h2><p class="big">포스 장비 없이 QR로 시작하는 단골 적립과 쿠폰 서비스</p><ul class="svf"><li>고객이 매장 QR로 적립, 앱 설치 불필요</li><li>목표 스탬프 달성 시 쿠폰 자동 발행</li><li>적립 이력과 고객 목록</li><li>마지막 적립 1년 후 개인정보 자동 삭제</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🎟️</i></div>
   </div>
 </section>
-<section class="svb" id="as" style="--h:170">
+<section class="svb" id="reviews" style="--h:55">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">08</span><h2>AS 접수 · 방문 관리</h2><p class="big">설치·수리·렌탈 업체가 AS 접수부터 방문 일정, 처리 결과까지 한 곳에서 관리하는 서비스</p><ul class="svf"><li>AS 접수 등록과 상태 관리(접수, 방문 예정, 처리 중, 완료, 취소)</li><li>방문 일정 등록과 변경, 같은 기사의 시간 겹침 경고</li><li>"내 일정만" 보기와 방문 시작·완료 처리</li><li>작업 전·후 현장 사진 첨부</li><li>대표, 관리자, 일반 직원 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>🔧</i></div>
+    <div class="svt reveal"><span class="svn">05</span><h2>리뷰지기</h2><p class="big">손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스</p><ul class="svf"><li>매장 QR과 후기 링크</li><li>손님의 로그인 없는 후기 작성(별점과 의견)</li><li>후기 목록, 답글, 숨김</li><li>현황 확인</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>⭐</i></div>
   </div>
 </section>
-<section class="svb" id="stock" style="--h:20">
+<section class="svb" id="rental" style="--h:10">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">09</span><h2>재고메이트</h2><p class="big">품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스</p><ul class="svf"><li>품목 등록과 입고·출고·실사 조정 기록</li><li>재고 부족 품목 목록, 재고보다 많은 출고 방지</li><li>엑셀·CSV 품목 일괄 등록과 업로드 양식</li><li>휴대폰에서 쓰는 사장님용 관리 화면</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>📦</i></div>
+    <div class="svt reveal"><span class="svn">06</span><h2>월세노트</h2><p class="big">월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스</p><ul class="svf"><li>건물·호실·계약 관리</li><li>월 청구서 자동 생성(월세와 고정 관리비)</li><li>입금 기록과 취소(일부 입금 포함)</li><li>연체 처리</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🏠</i></div>
   </div>
 </section>
 <section class="svb" id="crm" style="--h:240">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">10</span><h2>소상공인 고객관리</h2><p class="big">미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스</p><ul class="svf"><li>고객 등록·조회·수정, 이름·전화번호 검색</li><li>방문 기록과 방문 횟수, 누적 금액 계산</li><li>다가오는 고객 생일 조회</li><li>오래 안 온 단골을 찾는 휴면 고객 점검</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">07</span><h2>단골메이트</h2><p class="big">미용실, 카페, 식당 등 소상공인이 단골 고객과 방문 이력을 관리하는 서비스</p><ul class="svf"><li>고객 등록·조회·수정, 이름·전화번호 검색</li><li>방문 기록과 방문 횟수, 누적 금액 계산</li><li>다가오는 고객 생일 조회</li><li>오래 안 온 단골을 찾는 휴면 고객 점검</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>👥</i></div>
   </div>
 </section>
-<section class="svb" id="purchase" style="--h:45">
+<section class="svb" id="attend" style="--h:200">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">11</span><h2>거래처 · 발주 관리</h2><p class="big">거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스</p><ul class="svf"><li>거래처 등록과 관리</li><li>발주 작성과 확정</li><li>전체·부분 입고 기록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>🛒</i></div>
+    <div class="svt reveal"><span class="svn">08</span><h2>근태메이트</h2><p class="big">직원 5~30명 사업장의 출퇴근 기록, 휴가 신청·승인, 연차 잔여 계산을 한 곳에서</p><ul class="svf"><li>출퇴근 기록과 수정 이력</li><li>휴가 신청, 승인, 반려, 취소</li><li>사업장이 정한 규칙으로 연차 자동 계산</li><li>월간 근태 요약과 CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>⏱️</i></div>
+  </div>
+</section>
+<section class="svb" id="safety" style="--h:135">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">09</span><h2>오늘안전점검</h2><p class="big">소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스</p><ul class="svf"><li>항목별 사진 필수 지정이 가능한 점검표</li><li>양호·지적·해당없음 체크와 사진 첨부</li><li>지적 사항 조치 기록과 미조치 목록</li><li>점검 이력과 대시보드</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>✅</i></div>
+  </div>
+</section>
+<section class="svb" id="studio" style="--h:300">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">10</span><h2>핏리마인드</h2><p class="big">요가, 필라테스, PT 스튜디오의 횟수제·기간제 회원권과 수업 예약을 한 화면에서 관리</p><ul class="svf"><li>횟수제, 기간제 회원권 발급과 홀딩</li><li>주간 시간표와 정원 관리, 대기 예약</li><li>출석 시 횟수 자동 차감</li><li>만료 임박·잔여 소진 회원 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🧘</i></div>
+  </div>
+</section>
+<section class="svb" id="stock" style="--h:20">
+  <div class="container svbi">
+    <div class="svt reveal"><span class="svn">11</span><h2>재고메이트</h2><p class="big">품목 수가 많지 않은 소규모 도소매·매장·사무실의 재고와 입출고를 관리하는 서비스</p><ul class="svf"><li>품목 등록과 입고·출고·실사 조정 기록</li><li>재고 부족 품목 목록, 재고보다 많은 출고 방지</li><li>엑셀·CSV 품목 일괄 등록과 업로드 양식</li><li>휴대폰에서 쓰는 사장님용 관리 화면</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>📦</i></div>
   </div>
 </section>
 <section class="svb" id="groupware" style="--h:280">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">12</span><h2>소규모 팀 그룹웨어</h2><p class="big">공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어</p><ul class="svf"><li>공지 작성, 상단 고정, 읽음 확인</li><li>회의실 등 공용자원 예약(시간 겹침 방지)</li><li>비품 대여·반납 이력 관리</li><li>팀원 계정 추가와 사용 중지</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">12</span><h2>티니그룹웨어</h2><p class="big">공지, 공용자원 예약, 비품 대장을 한 곳에서 쓰는 직원 3~30명 규모 사무실용 가벼운 그룹웨어</p><ul class="svf"><li>공지 작성, 상단 고정, 읽음 확인</li><li>회의실 등 공용자원 예약(시간 겹침 방지)</li><li>비품 대여·반납 이력 관리</li><li>팀원 계정 추가와 사용 중지</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>💼</i></div>
   </div>
 </section>
 <section class="svb" id="carlog" style="--h:210">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">13</span><h2>차량 운행일지 · 정비</h2><p class="big">업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스</p><ul class="svf"><li>차량 등록과 운행 기록 입력</li><li>정비 기록과 교체 예정 목록</li><li>연간 집계와 업무사용비율</li><li>CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">13</span><h2>비즈카로그</h2><p class="big">업무용 승용차 운행기록부 작성과 정비 이력을 관리하는 서비스</p><ul class="svf"><li>차량 등록과 운행 기록 입력</li><li>정비 기록과 교체 예정 목록</li><li>연간 집계와 업무사용비율</li><li>CSV 내려받기</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🚗</i></div>
   </div>
 </section>
-<section class="svb" id="safety" style="--h:135">
+<section class="svb" id="academy" style="--h:260">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">14</span><h2>시설 · 안전 점검</h2><p class="big">소규모 사업장의 정기 시설·안전 점검을 폰으로 체크하고 사진과 함께 기록하며, 지적 사항이 조치될 때까지 추적하는 서비스</p><ul class="svf"><li>항목별 사진 필수 지정이 가능한 점검표</li><li>양호·지적·해당없음 체크와 사진 첨부</li><li>지적 사항 조치 기록과 미조치 목록</li><li>점검 이력과 대시보드</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>✅</i></div>
+    <div class="svt reveal"><span class="svn">14</span><h2>클래스리마인드</h2><p class="big">공부방과 소규모 학원의 반, 수강생, 출결, 수강료 납부와 미납을 한 화면에서 관리</p><ul class="svf"><li>반 편성과 수강생·보호자 관리</li><li>반별 출결 체크</li><li>월 수강료 청구와 납부 기록, 미납 목록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🎓</i></div>
   </div>
 </section>
 <section class="svb" id="shift" style="--h:320">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">15</span><h2>교대 근무표 · 알바 스케줄</h2><p class="big">알바·교대 근무자의 근무표를 짜서 확정하는 서비스</p><ul class="svf"><li>근무자와 근무 유형(오픈, 마감, 야간) 등록</li><li>날짜별 근무 배정과 기간 조회</li><li>같은 사람의 근무 시간 겹침 방지</li><li>관리자 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svt reveal"><span class="svn">15</span><h2>근무짜기</h2><p class="big">알바·교대 근무자의 근무표를 짜서 확정하는 서비스</p><ul class="svf"><li>근무자와 근무 유형(오픈, 마감, 야간) 등록</li><li>날짜별 근무 배정과 기간 조회</li><li>같은 사람의 근무 시간 겹침 방지</li><li>관리자 권한 구분</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
     <div class="svv reveal" aria-hidden="true"><i>🗓️</i></div>
   </div>
 </section>
-<section class="svb" id="rental" style="--h:10">
+<section class="svb" id="purchase" style="--h:45">
   <div class="container svbi">
-    <div class="svt reveal"><span class="svn">16</span><h2>임대 · 월세 관리</h2><p class="big">월세 청구, 입금 확인, 연체 처리를 관리하는 임대 관리 서비스</p><ul class="svf"><li>건물·호실·계약 관리</li><li>월 청구서 자동 생성(월세와 고정 관리비)</li><li>입금 기록과 취소(일부 입금 포함)</li><li>연체 처리</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>🏠</i></div>
-  </div>
-</section>
-<section class="svb" id="reviews" style="--h:55">
-  <div class="container svbi">
-    <div class="svt reveal"><span class="svn">17</span><h2>리뷰 수집 관리</h2><p class="big">손님에게 후기를 부탁하고, 들어온 후기를 한곳에서 확인하고 답글을 달 수 있는 매장용 후기 관리 서비스</p><ul class="svf"><li>매장 QR과 후기 링크</li><li>손님의 로그인 없는 후기 작성(별점과 의견)</li><li>후기 목록, 답글, 숨김</li><li>현황 확인</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
-    <div class="svv reveal" aria-hidden="true"><i>⭐</i></div>
+    <div class="svt reveal"><span class="svn">16</span><h2>발주메이트</h2><p class="big">거래처 정보와 발주서를 한곳에서 관리하고 입고까지 기록하는 서비스</p><ul class="svf"><li>거래처 등록과 관리</li><li>발주 작성과 확정</li><li>전체·부분 입고 기록</li></ul><a class="btn primary" href="support.html#inquiry">도입 문의</a></div>
+    <div class="svv reveal" aria-hidden="true"><i>🛒</i></div>
   </div>
 </section>
 <section class="section"><div class="container"><div class="cta-band reveal"><div><h3>필요한 서비스를 찾고 계신가요?</h3><p>도입 상담과 견적을 남겨 주세요. 담당자가 확인 후 연락드립니다.</p></div><a class="btn primary" href="support.html#inquiry">견적 및 상담요청</a></div></div></section>
@@ -474,7 +468,7 @@ services=re.sub(r'<nav class="svnav">.*?</nav>',lambda m:finder(),services,flags
 services=re.sub(r'<div class="svv reveal" aria-hidden="true"><i>.*?</i></div>',lambda m:m.group(0),services)
 for _k,_h,_t,_d,_f,_ic in HERO_SV:
     services=re.sub(r'(<section class="svb" id="%s".*?<div class="svv reveal" aria-hidden="true">)<i>.*?</i>'%_k,lambda m,_k=_k:m.group(1)+'<div class="mas">'+MAS[_k]+'</div>',services,count=1,flags=re.S)
-page('services.html','서비스 | 디앤디컴즈','디앤디컴즈가 운영하는 17개 서비스: 프랜허브, 이심월드, 근태·연차, 장부메이트, 스튜디오 예약, 스탬프·쿠폰 등 소상공인과 소기업을 위한 서비스.',services)
+page('services.html','서비스 | 디앤디컴즈','디앤디컴즈가 운영하는 16개 서비스: 프랜허브, 이심월드, 장부메이트, 단골콕, 근태메이트, 핏리마인드 등 소상공인과 소기업을 위한 서비스.',services)
 
 # ---------- ABOUT ----------
 about=sub('ABOUT US','회사소개','회사소개')+f'''

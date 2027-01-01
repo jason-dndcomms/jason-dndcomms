@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}ul,ol{list-style:none}
 h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.3;font-weight:700}
 h2 small{font-family:'Space Grotesk';font-size:.5em;color:var(--mut);font-weight:500;margin-left:8px}
 .section{padding:100px 0}.tint{background:var(--tint)}
-.head{margin-bottom:46px}.head.c{text-align:center}.head .sub{color:var(--mut);margin-top:10px}
+.head{margin-bottom:46px}.head.c{text-align:center}.head .sub{color:var(--mut);margin-top:10px;position:static;transform:none;opacity:1;visibility:visible;min-width:0;background:none;box-shadow:none;border-radius:0;padding:0;transition:none}
 .note{color:var(--mut);font-size:.85rem;margin-top:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .tg{display:inline-block;font-family:'Space Grotesk';font-weight:700;font-size:.8rem;letter-spacing:.1em;padding:4px 14px;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--acc));color:#fff;margin-bottom:14px}
