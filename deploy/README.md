@@ -7,6 +7,7 @@
 | 최초 1회 (웹 루트가 비어 있어야 함) | `git clone https://github.com/jason-dndcomms/jason-dndcomms.git /project/www.dndcomms.co.kr` 후 `bash /project/www.dndcomms.co.kr/deploy/deploy.sh` |
 | 업데이트 | `bash /project/www.dndcomms.co.kr/deploy/deploy.sh` |
 | HTTPS | `EMAIL=jason@dndcomms.co.kr bash /project/www.dndcomms.co.kr/deploy/setup-https.sh` |
+| 보안 점검 (읽기 전용) | `bash /project/www.dndcomms.co.kr/deploy/security-check.sh` |
 
 - `.git` 과 `deploy/` 는 `.htaccess` 와 가상호스트 설정으로 외부 접근을 막습니다.
 - 서버에서 파일을 직접 고치면 `git pull` 이 막히니, 수정은 저장소에서 하세요.
