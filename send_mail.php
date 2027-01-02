@@ -111,14 +111,21 @@ if (preg_match_all('~(https?://|www\\.)~i', $name . ' ' . $msg) >= 3) {
     out(false, '링크는 2개까지만 넣을 수 있습니다. 링크를 줄이거나 메일로 보내 주세요.', 422);
 }
 
-// 간단한 도배 방지: 같은 IP 30초 1회, 하루 5회
+// 도배 방지: 같은 IP 30초 1회, 하루 5회, 전체 하루 100회. 잠금을 걸고 세어 동시 요청으로 넘지 못하게 한다
 $ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$cnt  = sys_get_temp_dir() . '/dnd_contact_day_' . md5($ip . date('Ymd'));
-$n    = is_file($cnt) ? (int)@file_get_contents($cnt) : 0;
+$fh   = @fopen(sys_get_temp_dir() . '/dnd_contact_rate', 'c+');
+if (!$fh || !flock($fh, LOCK_EX)) out(false, '잠시 후 다시 시도해 주세요.', 429);
+$day  = date('Ymd');
+$rate = json_decode((string)stream_get_contents($fh), true);
+if (!is_array($rate) || ($rate['day'] ?? '') !== $day) $rate = ['day' => $day, 'total' => 0, 'ip' => []];
+$key  = md5($ip);
+[$n, $last] = $rate['ip'][$key] ?? [0, 0];
 if ($n >= 5) out(false, '오늘 접수 가능한 횟수를 초과했습니다. 내일 다시 시도하거나 jason@dndcomms.co.kr 로 보내 주세요.', 429);
-$lock = sys_get_temp_dir() . '/dnd_contact_' . md5($ip);
-if (is_file($lock) && time() - (int)filemtime($lock) < 30) out(false, '잠시 후 다시 시도해 주세요.', 429);
-@touch($lock);
+if ($rate['total'] >= 100) out(false, '지금은 접수할 수 없습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.', 429);
+if (time() - $last < 30) out(false, '잠시 후 다시 시도해 주세요.', 429);
+$rate['total']++;
+$rate['ip'][$key] = [$n + 1, time()];
+ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($rate)); fclose($fh);
 
 $subject = '[디앤디컴즈 홈페이지] 새 문의 - ' . $name;
 $body = "회사/성함: $name\r\n이메일: $email\r\n연락처: $tel\r\n문의 유형: $type\r\n"
@@ -127,9 +134,7 @@ $body = "회사/성함: $name\r\n이메일: $email\r\n연락처: $tel\r\n문의 
 try {
     smtp_send($cfg, $cfg['to'], $email, $subject, $body);
 } catch (Throwable $e) {
-    @unlink($lock);
     error_log('[send_mail] ' . $e->getMessage());   // 상세 원인은 Apache error_log 에만 기록
     out(false, '메일 발송에 실패했습니다. jason@dndcomms.co.kr 로 직접 보내 주세요.', 500);
 }
-@file_put_contents($cnt, (string)($n + 1), LOCK_EX);
 out(true, '문의가 접수되었습니다. 빠르게 연락드리겠습니다.');

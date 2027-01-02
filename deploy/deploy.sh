@@ -8,7 +8,8 @@ WEB_ROOT="${WEB_ROOT:-/project/www.dndcomms.co.kr}"
 BRANCH="${BRANCH:-main}"
 
 fix_perms() {
-  if id apache >/dev/null 2>&1; then chown -R apache:apache "$WEB_ROOT"; fi
+  # 웹서버 계정이 파일을 고칠 수 없게 root 소유로 둔다(root 로 실행하는 이 스크립트와 .git 을 지킨다)
+  chown -R root:root "$WEB_ROOT"
   find "$WEB_ROOT" -path "$WEB_ROOT/.git" -prune -o -type d -exec chmod 755 {} +
   find "$WEB_ROOT" -path "$WEB_ROOT/.git" -prune -o -type f -exec chmod 644 {} +
   chmod 755 "$WEB_ROOT"/deploy/*.sh
@@ -25,6 +26,10 @@ git -C "$WEB_ROOT" config core.fileMode false
 if [ -n "$(git -C "$WEB_ROOT" status --porcelain --untracked-files=no)" ]; then
   echo "중단: 서버에서 직접 수정된 파일이 있습니다. 확인 후 정리하세요(git -C $WEB_ROOT status)." >&2; exit 1
 fi
-git -C "$WEB_ROOT" pull --ff-only origin "$BRANCH"
+git -c core.hooksPath=/dev/null -C "$WEB_ROOT" pull --ff-only origin "$BRANCH"
 fix_perms
+parent="$(dirname "$WEB_ROOT")"
+if [ -n "$(find "$parent" -maxdepth 0 -perm -0002 ! -perm -1000)" ]; then
+  echo "경고: $parent 를 누구나 바꿀 수 있어 웹 루트가 통째로 교체될 수 있습니다. 권한 확인이 필요합니다." >&2
+fi
 echo "배포 완료: $(git -C "$WEB_ROOT" log -1 --format='%h %s')"

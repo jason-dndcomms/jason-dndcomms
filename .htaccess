@@ -1,6 +1,8 @@
 # 저장소/배포용 파일 외부 접근 차단 (AllowOverride 허용 시 적용, vhost 설정이 있으면 이중 보호)
 RedirectMatch 404 /\.git
 RedirectMatch 404 ^/deploy(/|$)
+# 작업 문서는 공개하지 않는다
+RedirectMatch 404 (?i)\.md$
 <FilesMatch "^(\.htaccess|\.gitignore|README\.md)$">
   Require all denied
 </FilesMatch>
@@ -20,4 +22,10 @@ RedirectMatch 404 ^/deploy(/|$)
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Content-Security-Policy "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
 </IfModule>
