@@ -1,6 +1,7 @@
 # 저장소/배포용 파일 외부 접근 차단 (AllowOverride 허용 시 적용, vhost 설정이 있으면 이중 보호)
 RedirectMatch 404 /\.git
 RedirectMatch 404 ^/deploy(/|$)
+RedirectMatch 404 ^/CLAUDE\.md$
 <FilesMatch "^(\.htaccess|\.gitignore|README\.md)$">
   Require all denied
 </FilesMatch>

@@ -9,6 +9,7 @@ SITE='https://www.dndcomms.co.kr'
 KEYWORDS='디앤디컴즈,D&D COMMS,프랜허브,FranHub,이심월드,eSIM,해외 eSIM,프랜차이즈 운영 플랫폼,SaaS,PaaS,소프트웨어 개발,맞춤 개발,시스템 통합,전자상거래'
 import json
 import hashlib
+import datetime
 ASSET_V={f:hashlib.md5(open(os.path.join(OUT,f),'rb').read()).hexdigest()[:8] for f in ('style.css','main.js')}  # 파일이 바뀌면 주소도 바뀌어 캐시가 갱신됨
 def ld(fname,title):
     url=SITE+('/' if fname=='index.html' else '/'+fname)
@@ -84,7 +85,7 @@ def page(fname,title,desc,body,cls=''):
     <div class="fl">
       <a href="index.html" class="logo"><img src="logo-dark.svg" alt="D&amp;D Comms" height="48"></a>
       <p>디앤디컴즈 주식회사 · 대표자 구자현 · 사업자등록번호 572-86-00829 · 통신판매업 신고번호 2025-서울중랑-0379<br>{ADDR}<br>전화 070-8279-4231 · 이메일 jason@dndcomms.co.kr</p>
-      <small>© 2026 D&amp;D COMMS Co., Ltd. All rights reserved.</small>
+      <small>© {datetime.date.today().year} D&amp;D COMMS Co., Ltd. All rights reserved.</small>
     </div>
     <div class="fr"><a href="https://franhub.kr" target="_blank" rel="noopener">FRANHUB</a><a href="https://esimworld.kr" target="_blank" rel="noopener">ESIM WORLD</a></div>
   </div>
@@ -365,7 +366,7 @@ products=sub('BUSINESS AREAS','사업분야','사업분야')+f'''
 page('products.html','사업분야 | 디앤디컴즈','프랜차이즈 운영 플랫폼 프랜허브, 글로벌 eSIM 이심월드, SaaS·PaaS 구축 및 맞춤 개발',products)
 
 services=sub('SERVICES','디앤디컴즈 서비스','서비스')+f'''
-<section class="section svidx"><div class="container"><div class="head c reveal"><p class="eyebrow">16 SERVICES</p><h2>디앤디컴즈가 운영하는 16개 서비스</h2><p class="sub">소상공인과 소기업의 일을 덜어 주는 서비스를 직접 만들고 운영합니다. 서비스마다 독립된 이름으로 나뉘어 있고, 웹과 모바일에서 쓰는 서비스이고, 스마트폰 홈 화면에 추가해 앱처럼 쓸 수 있습니다.</p></div><nav class="svnav"><a href="#franhub"><b>01</b>프랜허브</a><a href="#esim"><b>02</b>이심월드</a><a href="#ledger"><b>03</b>장부메이트</a><a href="#academy"><b>04</b>학원 · 공부방 관리</a><a href="#attend"><b>05</b>근태 · 연차 관리</a><a href="#studio"><b>07</b>스튜디오 예약 · 회원권</a><a href="#stamp"><b>08</b>단골콕</a><a href="#as"><b>09</b>AS 접수 · 방문 관리</a><a href="#stock"><b>10</b>재고메이트</a><a href="#crm"><b>11</b>소상공인 고객관리</a><a href="#purchase"><b>12</b>거래처 · 발주 관리</a><a href="#groupware"><b>13</b>소규모 팀 그룹웨어</a><a href="#carlog"><b>14</b>차량 운행일지 · 정비</a><a href="#safety"><b>15</b>시설 · 안전 점검</a><a href="#shift"><b>16</b>교대 근무표 · 알바 스케줄</a><a href="#rental"><b>17</b>임대 · 월세 관리</a><a href="#reviews"><b>18</b>리뷰 수집 관리</a></nav></div></section>
+<section class="section svidx"><div class="container"><div class="head c reveal"><p class="eyebrow">16 SERVICES</p><h2>디앤디컴즈가 운영하는 16개 서비스</h2><p class="sub">소상공인과 소기업의 일을 덜어 주는 서비스를 직접 만들고 운영합니다. 서비스마다 독립된 이름으로 나뉘어 있습니다. 웹과 모바일에서 쓰며, 스마트폰 홈 화면에 추가해 앱처럼 쓸 수 있습니다.</p></div><nav class="svnav"><a href="#franhub"><b>01</b>프랜허브</a><a href="#esim"><b>02</b>이심월드</a><a href="#ledger"><b>03</b>장부메이트</a><a href="#academy"><b>04</b>학원 · 공부방 관리</a><a href="#attend"><b>05</b>근태 · 연차 관리</a><a href="#studio"><b>07</b>스튜디오 예약 · 회원권</a><a href="#stamp"><b>08</b>단골콕</a><a href="#as"><b>09</b>AS 접수 · 방문 관리</a><a href="#stock"><b>10</b>재고메이트</a><a href="#crm"><b>11</b>소상공인 고객관리</a><a href="#purchase"><b>12</b>거래처 · 발주 관리</a><a href="#groupware"><b>13</b>소규모 팀 그룹웨어</a><a href="#carlog"><b>14</b>차량 운행일지 · 정비</a><a href="#safety"><b>15</b>시설 · 안전 점검</a><a href="#shift"><b>16</b>교대 근무표 · 알바 스케줄</a><a href="#rental"><b>17</b>임대 · 월세 관리</a><a href="#reviews"><b>18</b>리뷰 수집 관리</a></nav></div></section>
 <section class="svb" id="franhub" style="--h:220">
   <div class="container svbi">
     <div class="svt reveal"><span class="svn">01</span><h2>프랜허브 <small>FranHub</small></h2><p class="big">프랜차이즈 본사의 홈페이지, 가맹점 관리, 발주, 정산, SV 점검을 한곳에서 운영하는 통합 플랫폼</p><ul class="svf"><li>브랜드 홈페이지와 가맹 문의 접수</li><li>가맹 계약 단계 관리와 만료 알림</li><li>발주·입고, 매출·정산서</li><li>SV 점검과 개선 조치, 감사 로그</li><li>가입 후 30일 체험, 무료 요금제</li></ul><a class="btn primary" href="https://franhub.kr" target="_blank" rel="noopener">franhub.kr 바로가기</a> <a class="btn line" href="support.html#inquiry">도입 문의</a></div>
@@ -531,7 +532,6 @@ support=sub('SUPPORT','고객지원','고객지원')+f'''
 </section>
 '''
 page('support.html','고객지원 | 디앤디컴즈','디앤디컴즈 공지사항과 견적·도입 상담 문의. 프랜허브, 이심월드, SaaS·PaaS 및 맞춤 소프트웨어 개발 상담을 평일 09:00–18:00에 받습니다.',support)
-import datetime
 today=datetime.date.today().isoformat()
 pages=[('/',1.0,'weekly'),('/services.html',0.9,'weekly'),('/products.html',0.9,'monthly'),('/about.html',0.7,'monthly'),('/support.html',0.7,'weekly')]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u,pr,c in pages)+'</urlset>\n'
