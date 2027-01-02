@@ -84,7 +84,7 @@ def page(fname,title,desc,body,cls=''):
     <div class="fl">
       <a href="index.html" class="logo"><img src="logo-dark.svg" alt="D&amp;D Comms" height="48"></a>
       <p>디앤디컴즈 주식회사 · 대표자 구자현 · 사업자등록번호 572-86-00829 · 통신판매업 신고번호 2025-서울중랑-0379<br>{ADDR}<br>전화 070-8279-4231 · 이메일 jason@dndcomms.co.kr</p>
-      <small>© 2026 D&amp;D COMMS Co., Ltd. All rights reserved.</small>
+      <small>© {__import__('datetime').date.today().year} D&amp;D COMMS Co., Ltd. All rights reserved.</small>
     </div>
     <div class="fr"><a href="https://franhub.kr" target="_blank" rel="noopener">FRANHUB</a><a href="https://esimworld.kr" target="_blank" rel="noopener">ESIM WORLD</a></div>
   </div>

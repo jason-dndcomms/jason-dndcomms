@@ -136,6 +136,7 @@ main{padding-top:74px}
 .form{background:#fff;border-radius:24px;padding:36px;box-shadow:0 14px 44px #0d1b3e14;display:grid;gap:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form label{display:grid;gap:6px;font-size:.9rem;font-weight:500}.form em{color:#e5484d;font-style:normal}
+.form,.form label,.form input,.form select,.form textarea{min-width:0;max-width:100%}
 .form input,.form select,.form textarea{border:1px solid #d5dbe8;border-radius:10px;padding:12px 14px;font:inherit;background:#fff}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--pri);border-color:transparent}
 .form .chk{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--mut)}.form .chk input{width:auto}
@@ -164,7 +165,7 @@ main{padding-top:74px}
   .vis{display:none}.arr{display:none}.sl{align-content:center}
   .section{padding:70px 0}.tl{margin-left:56px}
 }
-@media(max-width:560px){.fgrid,.row2{grid-template-columns:1fr}.logo img{height:38px}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.row2{grid-template-columns:minmax(0,1fr)}.logo img{height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* v3: 연혁 · 고객사 · 공지 */
