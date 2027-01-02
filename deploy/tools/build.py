@@ -471,7 +471,7 @@ for _k,_h,_t,_d,_f,_ic in HERO_SV:
 # 서비스별 바로가기·소개서: 확정·공개 승인된 것만 올린다.
 # - 도메인: 대표가 구입을 알리고 공개를 허락한 서비스만 DOMAINS에 넣는다(예: {'stamp':'https://…'}).
 # - 소개서: docs/services/<서비스키>.pdf 가 있으면 자동으로 "소개서 PDF" 버튼이 나온다.
-DOMAINS={}
+DOMAINS={'shift':'https://geunmujjagi.kr'}
 def _links(html):
     def f(m):
         k=m.group(1); sec=m.group(0); extra=''
